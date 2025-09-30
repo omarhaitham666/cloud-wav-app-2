@@ -1,0 +1,1097 @@
+{
+  "contact": {
+    "banner": {
+      "title": "Get In Touch",
+      "subtitle": "We're here to help with your music production needs",
+      "icon": "chatbubbles"
+    },
+    "phoneSupportTitle": "Phone Support",
+    "phoneSupportSubtitle": "Call us for immediate assistance",
+    "phoneSupportValue": "+201055030045",
+    "emailSupportTitle": "Email Support",
+    "emailSupportSubtitle": "Send us your detailed queries",
+    "emailSupportValue": "support@cloudwavproduction.com",
+    "locationSupportTitle": "Visit Our Office",
+    "locationSupportSubtitle": "Meet us in person",
+    "locationSupportValue": "22 Al-Sawah Street, Zeitoun, Cairo, Egypt",
+    "formTitle": "Send us a Message",
+    "firstName": "First Name *",
+    "lastName": "Last Name *",
+    "email": "Email Address *",
+    "phone": "Phone Number",
+    "message": "Tell us about your project... *",
+    "sendButton": "Send Message",
+    "sending": "Sending...",
+    "alerts": {
+      "errorTitle": "Error",
+      "errorFields": "Please fill in all required fields",
+      "invalidEmail": "Please enter a valid email address",
+      "messageMinLength": "Message must be at least 10 characters long",
+      "loginRequired": "Please login to send messages",
+      "successTitle": "Success!",
+      "successMessage": "Your message has been sent successfully.",
+      "errorMessage": "Failed to send message. Please try again."
+    }
+  },
+  "faq": {
+    "banner": {
+      "title": "Frequently Asked Questions",
+      "subtitle": "Everything you need to know about CloudWav Production",
+      "icon": "help-circle"
+    },
+    "title": "Frequently Asked Questions (FAQ)",
+    "subtitle": "For advertising, music production, platform services, and more.",
+    "questions": {
+      "whatIsCloudWav": {
+        "question": "What is CloudWav Production?",
+        "answer": "CloudWav Production is a digital platform offering professional services like advertising, music production, platform management, and video production."
+      },
+      "createAccount": {
+        "question": "How can I create an account on the website?",
+        "answer": "Click 'Sign Up', enter details, choose account type, agree to terms, verify your email, then manage your profile."
+      },
+      "artistAccount": {
+        "question": "How does the artist account work on the platform?",
+        "answer": "Upload/manage your songs, access streaming, request production support, receive events/gig offers."
+      },
+      "requestDedication": {
+        "question": "How can I request a dedication video or advertisement from an artist?",
+        "answer": "Select artist, choose video type, fill details (name/message), make payment, and receive within specified time."
+      },
+      "bookArtist": {
+        "question": "Can I book an artist for an event or occasion?",
+        "answer": "Choose event type, submit request with date/location/details. You'll be contacted to finalize pricing."
+      },
+      "productionServices": {
+        "question": "How can I benefit from artistic and music production services?",
+        "answer": "Choose service, submit project (style/budget), and connect with top professionals."
+      },
+      "socialMediaServices": {
+        "question": "How do social media services and platform management work?",
+        "answer": "Includes account management, paid ads, growth strategy, copyright protection, and digital rights."
+      },
+      "paymentMethods": {
+        "question": "How can I pay for services?",
+        "answer": "Payments via Visa/Mastercard, Vodafone Cash (select countries), and bank transfer. Encrypted for security."
+      },
+      "refundPolicy": {
+        "question": "Can I get a refund after purchasing a service?",
+        "answer": "Payments are non-refundable unless a technical issue prevents service delivery."
+      },
+      "artistContract": {
+        "question": "How can I sign a contract with CloudWav Production as an artist?",
+        "answer": "Submit application and previous work. Upon approval, a contract will be signed with benefits and rules."
+      },
+      "customerSupport": {
+        "question": "How can I contact customer support?",
+        "answer": "Email: support@cloudwavproduction.com, contact form, or live chat (if available)."
+      },
+      "accountSuspension": {
+        "question": "What happens if my account gets suspended?",
+        "answer": "Accounts may be suspended for ToS violations or suspicious activity. Appeals can be submitted via support."
+      }
+    },
+    "tips": {
+      "title": "* Tips for using CloudWav Production professionally:",
+      "content": "- Always check your email for updates.\n- Use production, paid video, and media services to boost projects.\n- Contact support for additional inquiries."
+    },
+    "legalWarning": {
+      "title": "Legal warning:",
+      "content": "Violating platform rules may lead to suspension or closure. Payments are non-refundable except in stated cases. CloudWav may update terms without prior notice."
+    },
+    "contactButton": "Contact Us"
+  },
+  "auth": {
+    "success": "Success",
+    "error": "Error",
+    "loading": "Loading...",
+    "googleLoginSuccess": "Google login successful!",
+    "googleLoginError": "Google login failed. Please try again.",
+    "loginInitError": "Failed to initiate login. Please try again.",
+    "login": {
+      "title": "Welcome to Cloud Wav",
+      "subtitle": "Welcome back! Please sign in to your account",
+      "email": "Email",
+      "password": "Password",
+      "forgotPassword": "Forgot Password?",
+      "signIn": "Sign In",
+      "orSignInWith": "Or sign in with",
+      "continueWithGoogle": "Continue with Google",
+      "noAccount": "Don't have an account? Sign Up",
+      "dontHaveAccount": "Don't have an account?",
+      "signUp": "Sign Up",
+      "alerts": {
+        "loginSuccess": "Account Logged In 🎉",
+        "loginSuccessMessage": "Welcome to Cloud Wav",
+        "loginFailed": "Login Failed",
+        "loginFailedMessage": "Something went wrong"
+      }
+    },
+    "register": {
+      "title": "Register on Cloud Wav",
+      "subtitle": "Create your account to get started",
+      "fullName": "Enter Your Name",
+      "email": "Email Address",
+      "birthDate": "Select Birth Date",
+      "phone": "Phone Number",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "signUp": "Sign Up",
+      "haveAccount": "Already have an account? Login",
+      "alreadyHaveAccount": "Already have an account?",
+      "signIn": "Sign In",
+      "alerts": {
+        "registerSuccess": "Account Created 🎉",
+        "registerSuccessMessage": "Please verify your email with the OTP code.",
+        "registerFailed": "Registration Failed",
+        "registerFailedMessage": "Something went wrong"
+      }
+    },
+    "forgotPassword": {
+      "title": "Forgot Password",
+      "subtitle": "Enter your email address and we'll send you a verification code to reset your password",
+      "email": "Enter your email",
+      "sendOTP": "Send OTP",
+      "rememberPassword": "Remember your password?",
+      "backToLogin": "Back to Login",
+      "alerts": {
+        "otpSent": "OTP Sent Successfully",
+        "otpSentMessage": "Please check your email for the verification code.",
+        "otpFailed": "Failed to send OTP",
+        "otpFailedMessage": "Something went wrong"
+      }
+    },
+    "resetPassword": {
+      "title": "Reset Password",
+      "subtitle": "Enter the verification code sent to your email and create a new password",
+      "verificationCode": "Verification Code",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm Password",
+      "resetPassword": "Reset Password",
+      "backToLogin": "Remember your password?",
+      "signIn": "Sign In",
+      "alerts": {
+        "passwordMismatch": "Passwords do not match",
+        "passwordMismatchMessage": "Please try again",
+        "resetSuccess": "Password Reset Successfully",
+        "resetSuccessMessage": "Please check your email for the verification code.",
+        "resetFailed": "Password Reset Failed",
+        "resetFailedMessage": "Something went wrong"
+      }
+    },
+    "validation": {
+      "fullNameRequired": "Full Name is required",
+      "nameRequired": "Name is required",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Invalid email",
+      "emailInvalid": "Invalid email address",
+      "birthDateRequired": "Birth Date is required",
+      "phoneRequired": "Phone Number is required",
+      "phoneInvalid": "Invalid phone number",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "Password must be at least 6 characters",
+      "passwordMaxLength": "Password must be less than 128 characters",
+      "confirmPasswordRequired": "Confirm Password is required",
+      "passwordsMustMatch": "Passwords must match",
+      "passwordsDoNotMatch": "Passwords do not match",
+      "fullNameMinLength": "Name must be at least 2 characters",
+      "fullNameMaxLength": "Name must be less than 50 characters",
+      "urlInvalid": "Invalid URL format"
+    }
+  },
+  "services": {
+    "main": {
+      "title": "Our Services",
+      "subtitle": "Comprehensive solutions to elevate your creative career and business",
+      "comingSoon": "Soon"
+    },
+    "musicDistribution": {
+      "title": "Music Distribution",
+      "subtitle": "Distribute your music to all major streaming platforms worldwide",
+      "description": "We provide everything you need to create your song from start to finish. Whether you're an emerging artist or a professional, our services are designed to help you present your best self with the highest quality.",
+      "pricing": "pricing",
+      "contactUs": "Contact us",
+      "ourServicesInclude": "Our Services Include:",
+      "letsTalkTitle": "Let's Talk About Something Special",
+      "form": {
+        "name": "Your Name",
+        "email": "Your Email",
+        "projectDetails": "Project Details",
+        "sendMessage": "Send Message",
+        "submit": "Submit",
+        "submitting": "Submitting..."
+      },
+      "modal": {
+        "title": "Service Request",
+        "close": "✕",
+        "form": {
+          "name": "Name",
+          "email": "Email",
+          "phone": "Phone",
+          "whatsappNumber": "WhatsApp Number",
+          "details": "Details",
+          "selectOptions": "Select one or more options:",
+          "selectSingOption": "Select an option:",
+          "submit": "Submit",
+          "submitting": "Submitting...",
+          "nameRequired": "Name is required (minimum 2 characters)",
+          "emailRequired": "Email is required",
+          "emailInvalid": "Please enter a valid email address",
+          "phoneRequired": "Phone number is required (minimum 10 digits)"
+        },
+        "options": {
+          "voiceRecording": "Voice Recording",
+          "songWriting": "Song Writing",
+          "musicProduction": "Music Production",
+          "videoFilming": "Video Filming",
+          "creatingFullSong": "Creating Full Song",
+          "creatingSongWithClip": "Creating Song With Clip"
+        },
+        "singOptions": {
+          "singMyself": "I Will Sing It Myself",
+          "needSpecific": "I Will Need A Specific"
+        },
+        "alerts": {
+          "successTitle": "Request Sent Successfully",
+          "successMessage": "Your music service request has been sent successfully. We will contact you soon.",
+          "errorTitle": "Failed to Send Request",
+          "errorMessage": "An error occurred while sending the request. Please try again.",
+          "validationTitle": "Validation Error",
+          "validationMessage": "Please fill in all required fields correctly."
+        }
+      }
+    },
+    "platformManagement": {
+      "title": "Platform Management",
+      "subtitle": "Professional management of your digital presence across platforms",
+      "description": "Create & manage platforms for independent artists, protecting ownership and securing their earnings with professional solutions.",
+      "pricing": "pricing",
+      "getStarted": "Get Started",
+      "whyChooseUs": "Why Choose Us?",
+      "modal": {
+        "title": "Service Request",
+        "close": "✕",
+        "submit": "Send Now",
+        "sending": "Sending...",
+        "fields": {
+          "name": {
+            "label": "Your Name",
+            "placeholder": "Enter your name"
+          },
+          "email": {
+            "label": "Your Email",
+            "placeholder": "Enter your email"
+          },
+          "phone": {
+            "label": "Phone Number",
+            "placeholder": "Enter your phone"
+          },
+          "whatsapp": {
+            "label": "WhatsApp Number",
+            "placeholder": "Enter WhatsApp"
+          },
+          "platform": {
+            "label": "Platform",
+            "placeholder": "Enter Platform"
+          },
+          "social": {
+            "label": "Social Media Links",
+            "placeholder": "Enter Social Links"
+          },
+          "details": {
+            "label": "Details",
+            "placeholder": "Enter additional details"
+          }
+        },
+        "validation": {
+          "nameRequired": "Name is required",
+          "invalidEmail": "Invalid email",
+          "phoneRequired": "Phone number is required"
+        },
+        "alerts": {
+          "successTitle": "Request Sent Successfully",
+          "successMessage": "Your service request has been sent successfully. We will contact you soon.",
+          "errorTitle": "Failed to Send Request",
+          "errorMessage": "An error occurred while sending the request. Please try again."
+        }
+      },
+      "features": {
+        "artistProfile": {
+          "title": "Artist Profile",
+          "description": "Customize and showcase your artist profile on our platform."
+        },
+        "providingRealJob": {
+          "title": "Providing Real Job",
+          "description": "Unlock real job opportunities through our platform."
+        },
+        "directDownload": {
+          "title": "Direct Download",
+          "description": "Enjoy secure and fast direct downloads anytime."
+        },
+        "dataSecurity": {
+          "title": "Data Security",
+          "description": "Protect content and intellectual property with enterprise-level security."
+        },
+        "ensuringSuccessful": {
+          "title": "Ensuring Successful",
+          "description": "Guarantee safe and timely receipt of profits worldwide."
+        }
+      }
+    },
+    "socialMedia": {
+      "title": "Social Media",
+      "subtitle": "Strategic social media marketing and content creation services",
+      "description": "Having a strong Social Media presence is essential—whether for a local startup or a global enterprise. Beyond posting, it's about building trust, boosting visibility, and connecting deeply with your audience.",
+      "specialist": "Social Media Specialist",
+      "getStarted": "Get Started",
+      "faq": "FAQ",
+      "whyChooseUs": "Why Choose Us?",
+      "services": {
+        "creatingPlatforms": {
+          "title": "Creating & Documenting Platforms",
+          "description": "We help you create and manage Facebook, Instagram, Twitter, LinkedIn, TikTok, YouTube, and more.",
+          "price": "$20",
+          "type": "verify social media accounts"
+        },
+        "recoverAccounts": {
+          "title": "Recover Closed Accounts",
+          "description": "We recover closed or deactivated accounts and restore deleted ones quickly.",
+          "price": "$30",
+          "type": "recover social media account"
+        },
+        "sponsoredAds": {
+          "title": "Create Sponsored Ads",
+          "description": "We create ads on Google Ads, Facebook, TikTok, YouTube, Snapchat, and more.",
+          "price": "$15",
+          "type": "Sponsored ads"
+        }
+      },
+      "getItNow": "Get it now"
+    },
+    "clothesStore": {
+      "title": "Clothes Store",
+      "subtitle": "Premium fashion and merchandise for artists and creators",
+      "modal": {
+        "title": "Follow Our Clothes Store",
+        "close": "Close"
+      }
+    },
+    "programmingServices": {
+      "title": "Programming Services",
+      "subtitle": "Custom software development and technical solutions"
+    },
+    "tiktokAgency": {
+      "title": "TikTok Agency",
+      "subtitle": "Professional TikTok marketing and viral content strategies"
+    },
+    "servicesData": {
+      "voiceRecording": {
+        "title": "Professional Voice Recording",
+        "description": "Record your voice in a studio equipped with the latest technology, with a sound engineer to ensure clarity and high quality."
+      },
+      "songWriting": {
+        "title": "Song Lyrics Writing",
+        "description": "We help you write lyrics that express you, match your style, and deliver your message."
+      },
+      "musicProduction": {
+        "title": "Music Production & Arrangement",
+        "description": "Original music and professional arrangement by experienced producers and musicians, across various styles and genres."
+      },
+      "videoShooting": {
+        "title": "Professional Music Video Shooting",
+        "description": "Shoot a high-quality music video with a specialized directing and filming team, including lighting, editing, and visual effects."
+      },
+      "completeSong": {
+        "title": "Complete Song Creation",
+        "description": "From lyrics and composition to recording, arrangement, and mastering—we deliver a fully finished, publish-ready song."
+      },
+      "fullPackage": {
+        "title": "Full Song & Music Video Package",
+        "description": "A complete package including song production and high-quality video clip, with full coordination between all project elements."
+      }
+    },
+    "servicesSection": {
+      "title": "Satisfy Solution",
+      "subtitle": "The Best Services we provide",
+      "services": {
+        "musicDistribution": {
+          "title": "Music Distribution",
+          "description": "We ensure your music reaches the right audience, wherever they are."
+        },
+        "platformManagement": {
+          "title": "Platform Management",
+          "description": "Upload tracks, albums, and visuals to all major platforms."
+        },
+        "socialMedia": {
+          "title": "Social Media",
+          "description": "Creative posts and stories to connect with fans."
+        },
+        "clothesStore": {
+          "title": "Clothes Store",
+          "description": "Trendy fashion with fast delivery and easy returns."
+        },
+        "tiktokAgency": {
+          "title": "TikTok Agency",
+          "description": "We help creators manage their TikTok accounts and reach a wider audience."
+        },
+        "Programming": {
+          "title": "Programming services",
+          "description": "Expert web, app, and software development tailored to your needs."
+        }
+      },
+      "buttons": {
+        "learnMore": "Learn More",
+        "comingSoon": "Coming Soon"
+      }
+    }
+  },
+  "welcome": {
+    "slides": {
+      "slide1": {
+        "title": "Listening Music Anytime",
+        "description": "The artists we represent are one of the most successful in Romania and also were a huge breakthrough."
+      },
+      "slide2": {
+        "title": "Discover New Artists",
+        "description": "Explore trending talents and experience fresh entertainment anytime."
+      },
+      "slide3": {
+        "title": "Stay Connected Everywhere",
+        "description": "Enjoy music and shows across all your devices with just one click."
+      }
+    },
+    "buttons": {
+      "next": "NEXT",
+      "getStarted": "GET STARTED"
+    }
+  },
+  "home": {
+    "brand": "CloudWav",
+    "hero": {
+      "title": "Find Your Flow..",
+      "subtitle": "Unleash your soundworld"
+    },
+    "buttons": {
+      "play": "play",
+      "design": "Design"
+    },
+    "sections": {
+      "trendingSongs": "Trending Songs"
+    }
+  },
+  "common": {
+    "error": "Error",
+    "success": "Success",
+    "fillRequiredFields": "Please fill in all required fields",
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "submitting": "Submitting...",
+    "imagePickerError": "Failed to pick image",
+    "imageSelected": "Image Selected",
+    "ok": "OK",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "audioFocusCallMessage": "Audio is currently being used by another app (like a phone call or video meeting). Please end the call or close other audio apps and try again.",
+    "attempt": "Attempt",
+    "retrying": "Retrying...",
+    "audioFocusSuccessMessage": "Audio focus acquired successfully. You can now play music."
+  },
+  "famousArtist": {
+    "title": "Add artist",
+    "submit": "Submit Request",
+    "requestSubmitted": "Your request has been submitted successfully!",
+    "modal": {
+      "title": "Famous Artist Request",
+      "close": "✕"
+    },
+    "sections": {
+      "personalInfo": "Personal Information",
+      "professionalInfo": "Professional Information",
+      "documents": "Documents"
+    },
+    "fields": {
+      "name": "Full Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "whatsapp": "WhatsApp Number",
+      "division": "Music Division",
+      "socialLinks": "Social Media Links",
+      "details": "Additional Details",
+      "idCard": "ID Card Image",
+      "profileImage": "Profile Image"
+    },
+    "placeholders": {
+      "name": "Enter your full name",
+      "email": "Enter your email address",
+      "phone": "Enter your phone number",
+      "whatsapp": "Enter your WhatsApp number",
+      "division": "Select your music division",
+      "socialLinks": "Enter your social media links",
+      "details": "Tell us more about yourself",
+      "selectIdCard": "Select ID Card Image",
+      "selectProfile": "Select Profile Image"
+    },
+    "divisions": {
+      "rap": "Rap",
+      "pop": "Pop",
+      "blues": "Blues",
+      "rock": "Rock",
+      "mahraganat": "Mahraganat",
+      "jazz": "Jazz",
+      "metal": "Metal & Heavy Metal",
+      "sonata": "Sonata",
+      "symphony": "Symphony",
+      "orchestra": "Orchestra",
+      "concerto": "Concerto"
+    },
+    "imageSelected": "Image Selected",
+    "uploadSuccess": "{{type}} image selected successfully",
+    "selectionFailed": "Selection Failed",
+    "unableToSelect": "Unable to select {{type}} image. Please try again.",
+    "tapToChange": "Tap to change",
+    "tapToSelect": "Tap to select",
+    "alerts": {
+      "successTitle": "Request Submitted",
+      "successMessage": "Your famous artist request has been submitted successfully",
+      "errorTitle": "Request Failed",
+      "errorMessage": "Something went wrong. Please try again.",
+      "networkError": "Network error. Please check your connection.",
+      "timeoutError": "Request timeout. Please try again.",
+      "unauthorizedError": "Session expired. Please login again.",
+      "forbiddenError": "Access denied. Please check your permissions.",
+      "notFoundError": "Service not found. Please try again later.",
+      "serverError": "Server error. Please try again later."
+    },
+    "validation": {
+      "phoneMustBe11Digits": "Phone number must be exactly 11 digits",
+      "whatsappMustBe11Digits": "WhatsApp number must be exactly 11 digits"
+    }
+  },
+  "drawer": {
+    "sections": {
+      "navigation": "Navigation",
+      "account": "Account"
+    },
+    "items": {
+      "home": "Home",
+      "contact": "Contact",
+      "faq": "FAQ",
+      "services": "Services",
+      "profile": "Profile",
+      "login": "Login",
+      "register": "Register",
+      "logout": "Logout",
+      "loggingOut": "Logging Out",
+      "creators": "Creators",
+      "language": "Language",
+      "policy": "Policy",
+      "terms": "Terms"
+    },
+    "footer": {
+      "brand": "CloudWav Production",
+      "version": "Version {{version}}"
+    }
+  },
+  "otp": {
+    "title": "Verify Your Account",
+    "subtitle": "Enter the 6-digit OTP sent to your email.",
+    "placeholder": "Enter OTP",
+    "verifyButton": "Verify",
+    "verifying": "Verifying...",
+    "alerts": {
+      "errorTitle": "Error",
+      "invalidOTP": "Please enter a valid 6-digit OTP.",
+      "verificationSuccess": "Account Verified 🎉",
+      "verificationFailed": "Verification Failed",
+      "verificationFailedMessage": "Something went wrong"
+    }
+  },
+  "profile": {
+    "auth": {
+      "welcome": "Welcome to",
+      "appName": "CloudWav",
+      "subtitle": "Discover amazing features and connect with the world",
+      "login": "LOGIN",
+      "register": "REGISTER",
+      "terms": "By continuing, you agree to our Terms & Privacy Policy"
+    },
+    "user": {
+      "videoCreatorProfile": "Video Creator Profile",
+      "editProfile": "Edit Profile",
+      "fullName": "Full Name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "saveChanges": "Save Changes",
+      "fullNameRequired": "Full name is required",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Invalid email address",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "Password must be at least 6 characters",
+      "confirmPasswordRequired": "Confirm password is required",
+      "passwordMismatch": "Passwords do not match",
+      "imageRequired": "Profile image is required for artists and creators",
+      "addProfileImage": "Add Profile Image",
+      "changeImage": "Change Photo",
+      "selectImage": "Select Photo",
+      "removeImage": "Remove",
+      "imageHint": "Recommended: Square image, JPG or PNG",
+      "permissionDenied": "Permission to access media library is required!",
+      "profileUpdated": "Profile Updated Successfully",
+      "userUpdated": "User Updated Successfully",
+      "updateFailed": "Update Failed",
+      "somethingWentWrong": "Something went wrong",
+      "addPhoto": "Add Photo",
+      "quickActions": "Quick Actions",
+      "updatePricing": "Update Pricing",
+      "manageSongs": "Manage Songs",
+      "profileInformation": "Profile Information",
+      "accountType": "Account Type",
+      "security": "Security",
+      "newPasswordOptional": "Password",
+      "confirmNewPassword": "Confirm Password",
+      "enterNewPassword": "Enter new password",
+      "confirmYourNewPassword": "Confirm your new password",
+      "resetChanges": "Reset Changes",
+      "loading": "Loading...",
+      "retry": "Try Again",
+      "error": "Something went wrong",
+      "profileUpdatedTextOnly": "Profile Updated (Text Only)",
+      "imageUploadFailed": "Image upload failed, but text fields were updated successfully",
+      "sessionExpired": "Session Expired",
+      "sessionExpiredMessage": "Your session has expired. Please log in again.",
+      "logout": "Logout",
+      "loggedOut": "Logged Out",
+      "loggedOutMessage": "You have been successfully logged out",
+      "logoutError": "Logout Error",
+      "logoutErrorMessage": "There was an error during logout",
+      "updateSuccess": "Update Success",
+      "updateSuccessMessage": "Your profile has been updated successfully",
+      "updateFailedMessage": "Something went wrong"
+    },
+    "dashboard": {
+      "welcomeBack": "Welcome Back!",
+      "stats": "Your Stats",
+      "posts": "Posts",
+      "followers": "Followers",
+      "following": "Following",
+      "menu": "Menu",
+      "editProfile": "Edit Profile",
+      "editProfileSubtitle": "Update your personal information",
+      "settings": "Settings",
+      "settingsSubtitle": "App preferences and privacy",
+      "notifications": "Notifications",
+      "notificationsSubtitle": "Manage your notifications",
+      "helpSupport": "Help & Support",
+      "helpSupportSubtitle": "Get help and contact support",
+      "about": "About",
+      "aboutSubtitle": "App version and information",
+      "logout": "Logout",
+      "addNew": "Add new content feature",
+      "defaultName": "John Doe",
+      "defaultEmail": "john.doe@example.com",
+      "alerts": {
+        "editProfileTitle": "Edit Profile",
+        "editProfileMessage": "Profile editing feature",
+        "settingsTitle": "Settings",
+        "settingsMessage": "Settings feature",
+        "notificationsTitle": "Notifications",
+        "notificationsMessage": "Notifications feature",
+        "helpTitle": "Help",
+        "helpMessage": "Help & Support feature",
+        "aboutTitle": "About",
+        "aboutMessage": "About feature",
+        "addTitle": "Add",
+        "addMessage": "Add new content feature"
+      }
+    }
+  },
+  "pricing": {
+    "title": "Pricing Plans",
+    "subtitle": "Choose the perfect plan that fits your needs, and unlock the full potential of your career right now",
+    "toggle": {
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "savings": "Save 20%"
+    },
+    "periods": {
+      "monthly": "/Mo",
+      "yearly": "/Year"
+    },
+    "savings": "Save ${{amount}} per year",
+    "getStarted": "Get Started",
+    "plans": {
+      "basic": "Basic",
+      "starter": "Starter",
+      "proTune": "Pro Tune"
+    },
+    "features": {
+      "unlimitedListening": "Unlimited listening",
+      "unlimitedDownloading": "Unlimited downloading",
+      "noAds": "No ads",
+      "directDownloads": "Direct downloads",
+      "easierBrowsing": "Easier browsing",
+      "contentProtection": "Content protection and copyright security during the contract period",
+      "ensuringSuccessfulRevenue": "Ensuring successful revenue access",
+      "protectingArtistPlatforms": "Protecting and developing the artist's platforms",
+      "customizingArtistProfile": "Customizing an artist profile on our platform",
+      "providingRealJobs": "Providing real job opportunities through our platform",
+      "exclusiveMarketing": "Uploading content to all our official platforms (Exclusive marketing service)"
+    }
+  },
+  "creators": {
+    "title": "Explore Creators",
+    "subtitle": "Personalized videos from your favorite stars",
+    "joinUs": "Join us",
+    "vipCreators": "VIP Creators",
+    "topCreators": "Top Creators",
+    "orderNow": "Order Now",
+    "private": "Private",
+    "business": "Business",
+    "loading": "Loading creators...",
+    "noCreators": "No creators available",
+    "order": {
+      "alerts": {
+        "successTitle": "Request Sent Successfully",
+        "successMessage": "Your personalized video request has been sent successfully. We will contact you soon.",
+        "errorTitle": "Failed to Send Request",
+        "errorMessage": "An error occurred while sending the request. Please try again."
+      }
+    }
+  },
+  "song": {
+    "songNotFound": "Song not found",
+    "goBack": "Go Back",
+    "playbackError": "Playback Error",
+    "playbackSuccess": "Audio Ready",
+    "playbackErrorMessage": "Could not play/pause the audio",
+    "searchPlaceholder": "Search creators by name or category...",
+    "searchingCreators": "Searching creators...",
+    "noResultsFound": "No Results Found",
+    "noResultsMessage": "No creators found for \"{{query}}\". Try a different search term.",
+    "startSearching": "Start Searching",
+    "startSearchingMessage": "Search for your favorite creators by name or browse by category",
+    "popularCategories": "Popular Categories",
+    "searchResults": "Search Results",
+    "loading": "Loading...",
+    "plays": "Plays",
+    "likes": "Likes",
+    "noAudioAvailable": "No audio available",
+    "likeError": "Error Toggling Like",
+    "likeErrorMessage": "Please Login and try again.",
+    "categories": {
+      "all": "All",
+      "actor": "Actors",
+      "musician": "Musicians",
+      "content": "Content Creators",
+      "youtuber": "YouTubers",
+      "athlete": "Athletes",
+      "public": "Public Figures",
+      "tiktoker": "TikTokers"
+    },
+    "categoryDescriptions": {
+      "actor": "Movie & TV Stars",
+      "musician": "Artists & Singers",
+      "youtuber": "Content Creators",
+      "tiktoker": "Short Video Stars"
+    }
+  },
+  "updatePrice": {
+    "title": "Update Price",
+    "privatePrice": "Private Price",
+    "businessPrice": "Business Price",
+    "privatePricePlaceholder": "Enter private price",
+    "businessPricePlaceholder": "Enter business price",
+    "submit": "Update Prices",
+    "updating": "Updating...",
+    "validation": {
+      "privatePriceRequired": "Private price is required",
+      "businessPriceRequired": "Business price is required",
+      "invalidPrice": "Please enter a valid price",
+      "priceMinValue": "Price must be greater than 0"
+    },
+    "success": "Prices updated successfully",
+    "error": "Failed to update prices"
+  },
+  "upload": {
+    "title": "Upload Music",
+    "chooseType": "What would you like to upload?",
+    "song": "Upload Song",
+    "album": "Create Album",
+    "addSongToAlbum": "Add Song to Album",
+    "addSongToAlbumTitle": "Add Song to Album",
+    "selectAlbum": "Select Album",
+    "selectSong": "Select Song",
+    "chooseSongFile": "Choose song file",
+    "noAlbumsAvailable": "No albums available. Create an album first.",
+    "fileSelected": "File selected successfully",
+    "submit": "Create Album",
+    "uploading": "Uploading...",
+    "addSongModal": {
+      "title": "Add Song to \"{{albumTitle}}\"",
+      "close": "✕",
+      "album": "Album",
+      "audioFile": "Audio File",
+      "audioFileRequired": "Audio File *",
+      "songTitle": "Song Title",
+      "songTitleRequired": "Song Title *",
+      "genreDivision": "Genre/Division",
+      "genreDivisionRequired": "Genre/Division *",
+      "coverImage": "Select Cover Image (Optional)",
+      "selectGenre": "Select Genre",
+      "tapToSelectAudio": "Tap to select audio file",
+      "tapToChangeFile": "Tap to change file",
+      "supportedFormats": "Supported: MP3, WAV, OGG",
+      "coverImageSelected": "Cover image selected",
+      "chooseCoverImage": "Choose Cover Image",
+      "addSongToAlbum": "Add Song to Album",
+      "fileSelected": "File Selected",
+      "coverImageUploaded": "Cover image uploaded successfully",
+      "selectionFailed": "Selection Failed",
+      "unableToSelectAudio": "Unable to select audio file. Please try again.",
+      "unableToSelectCover": "Unable to select cover image. Please try again.",
+      "missingInformation": "Missing Information",
+      "selectAudioFile": "Please select an audio file",
+      "enterSongTitle": "Please enter a song title",
+      "selectGenreDivision": "Please select a genre/division",
+      "songAddedSuccessfully": "Song Added Successfully",
+      "songAddedToAlbum": "{{songTitle}} has been added to the album",
+      "uploadFailed": "Upload Failed",
+      "failedToAddSong": "Failed to add song to album. Please try again.",
+      "uploadInProgress": "Upload in Progress",
+      "waitForUpload": "Please wait for the upload to complete",
+      "deleteAlbum": "Delete Album",
+      "confirmDeleteAlbum": "Are you sure you want to delete this album? This action cannot be undone.",
+      "cancel": "Cancel",
+      "delete": "Delete"
+    },
+    "songUpload": {
+      "title": "Upload Your Song",
+      "subtitle": "Cloud.Wave gives you unlimited storage.",
+      "browseText": "Tap to select audio file",
+      "uploadButton": "Upload Song",
+      "acceptedTypes": "Supported: MP3, WAV, AAC, M4A, FLAC",
+      "termsText": "By uploading, you agree to our Terms of Service and Privacy Policy. Cloud.Wave is for Artists, DJs, and Labels only. Uploading third-party content will result in an immediate ban"
+    },
+    "albumUpload": {
+      "title": "Create New Album",
+      "albumTitle": "Album Title",
+      "albumTitlePlaceholder": "Enter album title",
+      "albumCover": "Album Cover",
+      "noFileChosen": "No file chosen",
+      "chooseFile": "Select Album Cover"
+    },
+    "validation": {
+      "titleRequired": "Album title is required",
+      "coverRequired": "Album cover is required",
+      "fileRequired": "Please select a file"
+    },
+    "alerts": {
+      "uploadInProgressTitle": "Upload in Progress",
+      "uploadInProgressMessage": "Please wait for the upload to complete"
+    }
+  },
+  "creatorRegister": {
+    "title": "Register Video Content Creator",
+    "close": "Close",
+    "form": {
+      "fullName": "Full Name",
+      "email": "Email",
+      "phoneNumber": "Phone Number",
+      "whatsappNumber": "WhatsApp Number",
+      "division": "Division",
+      "socialLink": "Social Media Link",
+      "privatePrice": "Private Price",
+      "businessPrice": "Business Price",
+      "additionalDetails": "Additional Details",
+      "profileImage": "Profile Image",
+      "idCard": "ID Card",
+      "terms": "I agree to the Terms and Conditions"
+    },
+    "placeholders": {
+      "fullName": "Enter your full name",
+      "email": "example@domain.com",
+      "phoneNumber": "1234567890",
+      "whatsappNumber": "1234567890",
+      "socialLink": "https://facebook.com/youraccount",
+      "privatePrice": "400",
+      "businessPrice": "400",
+      "additionalDetails": "Any extra info...",
+      "selectGenre": "Select Genre"
+    },
+    "genres": {
+      "tiktokers": "Tiktokers",
+      "musician": "Musician",
+      "youtuber": "Youtuber",
+      "contentCreator": "Content creator",
+      "athlete": "Athlete",
+      "publicFigure": "Public Figure"
+    },
+    "genreOptions": [
+      "Tiktokers",
+      "Musician",
+      "Youtuber",
+      "Content creator",
+      "Athlete",
+      "public_figure"
+    ],
+    "fileUpload": {
+      "chooseImage": "Choose {label}",
+      "tapToSelect": "Tap to select image",
+      "tapToChange": "Tap to change image",
+      "imageSelected": "Image Selected",
+      "uploadSuccess": "{label} uploaded successfully",
+      "selectionFailed": "Selection Failed",
+      "unableToSelect": "Unable to select {label}. Please try again."
+    },
+    "submit": "Send Now",
+    "sending": "Sending...",
+    "validation": {
+      "fullNameRequired": "Full name is required",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Invalid email",
+      "phoneNumberRequired": "Phone number is required",
+      "phoneCountryCodeRequired": "Country code is required",
+      "whatsappNumberRequired": "WhatsApp number is required",
+      "whatsappCountryCodeRequired": "WhatsApp country code is required",
+      "divisionRequired": "Division is required",
+      "socialLinkRequired": "Social link is required",
+      "invalidUrl": "Enter a valid URL",
+      "privatePriceRequired": "Private price is required",
+      "businessPriceRequired": "Business price is required",
+      "termsRequired": "You must accept terms",
+      "profileImageRequired": "Profile image is required",
+      "idCardRequired": "ID card is required"
+    },
+    "alerts": {
+      "successTitle": "Video Content Creator Sent Successfully",
+      "errorTitle": "Video Content Creator Failed",
+      "errorMessage": "Something went wrong"
+    }
+  },
+  "policy": {
+    "banner": {
+      "title": "Privacy Policy",
+      "subtitle": "How we protect and use your data",
+      "icon": "shield-checkmark"
+    },
+    "lastUpdated": "Last update: 9/19/2025",
+    "owner": "Owner: CloudWav Production",
+    "introduction": "Welcome to CloudWav Production, a company specializing in music, professional services, advertising, brokerage, artificial intelligence, fashion, sales through other platforms, social media services, programming, artistic and visual production, contracting, partnerships, and other diverse services. We provide integrated solutions that support creators, artists, and content makers while ensuring digital rights protection and offering advanced promotional opportunities.",
+    "aboutServices": {
+      "title": "About Our Services",
+      "content": "Producing and distributing music digitally on more than 200 global platforms. A song platform that allows artists to share their work with the public. Artist shout-outs, where customers can request promotional or greeting videos from artists. Booking artists for events and advertising through a dedicated system within the platform. Managing and executing digital advertising campaigns. Mediating between brands and artists to facilitate collaborations. Using AI to analyze data and deliver effective marketing strategies. Producing professional-level music videos and visual ads. Designing and developing websites and custom apps for creatives and businesses. Managing contracts with artists and creatives to protect the rights of all parties. Paid partnerships between individuals and companies to create new digital job opportunities. Platform management service to protect content during the subscription period. Ability to submit a request for full content protection based on agreement with the company."
+    },
+    "artistRegistration": {
+      "title": "Artist Registration",
+      "content": "Registration is open to all artists without classifications (e.g., rising or famous artist). You must provide accurate personal data, including a valid ID for identity verification. The company has the right to reject any registration request that does not meet the required conditions. The artist grants CloudWav Production the digital broadcasting rights only for the songs uploaded to the platform, while retaining full intellectual property rights."
+    },
+    "dataCollection": {
+      "title": "Data We Collect",
+      "content": "Personal information: name, email, phone number, account data. Payment info: when subscribing to paid services (we do not store card data directly). Usage data: such as pages you visit, device type, approximate location. Cookies: We currently do not use them."
+    },
+    "dataUsage": {
+      "title": "How We Use Your Data",
+      "content": "To provide services such as music publishing, content management, and digital promotion. To improve user experience by analyzing behavior and developing the platform and services. Advertising and marketing by showing you content based on your interests. Security and rights protection by detecting suspicious activity and preventing fraud."
+    },
+    "digitalRights": {
+      "title": "Digital Rights & Content Protection",
+      "content": "All artistic and musical works published through our platform are protected by intellectual property rights. We use advanced technologies to prevent piracy and violations, offering solutions for digital content protection. Artists can subscribe to platform management or request the company for full content protection."
+    },
+    "paidAds": {
+      "title": "Paid Ads & Partnerships",
+      "content": "We show targeted ads but do not share your data with third parties without your consent. Paid partnerships are available for companies and individuals interested in collaborating with creators and artists. All financial dealings related to partnerships are conducted through formal contracts to ensure transparency and rights."
+    },
+    "userRights": {
+      "title": "Your Rights as a User",
+      "content": "You can request access to your personal data. Correct any inaccurate information. Request deletion of your data in some cases. Unsubscribe from newsletters and targeted ads. To contact us about your data, email: support@cloudwavproduction.com"
+    },
+    "dataProtection": {
+      "title": "Data Protection & Security",
+      "content": "We use the latest security technologies to protect user data from breaches or violations. All payment transactions are handled by secure providers, and we do not store card data. We do not share your data with any third party without your permission, except in legal cases or to protect our rights."
+    },
+    "policyChanges": {
+      "title": "Changes to the Policy",
+      "content": "This policy may be updated occasionally, and users will be notified of any major changes. Continued use of our services means you accept the new policy after updates."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "content": "CloudWav Production – All rights reserved. Support email: support@cloudwavproduction.com. General contact: contact@cloudwavproduction.com. Official website: cloudwavproduction.com"
+    },
+    "footer": "Thank you for choosing CloudWav Production. We are here to support your creativity, protect your work, and help you succeed through advanced technology."
+  },
+  "terms": {
+    "banner": {
+      "title": "Terms of Use",
+      "subtitle": "Terms and conditions for using our platform",
+      "icon": "document-text"
+    },
+    "lastUpdated": "Last Updated: (Insert Date Here)",
+    "owner": "Owner: CloudWav Production",
+    "introduction": "Welcome to CloudWav Production, a company specializing in professional services including music, artistic and visual production, advertising, mediation, artificial intelligence, clothing, selling on other platforms, social media services, programming, contracts, and partnerships. Our platform is a comprehensive solution for supporting creators, artists, and content makers, ensuring digital rights protection and offering advanced promotional and marketing opportunities. By using the site and its services, you fully agree to these terms and conditions. Please read them carefully before proceeding.",
+    "generalRegistration": {
+      "title": "General Registration (User Registration)",
+      "content": "Registration is available to all users wishing to browse the site and access public content without needing identity verification. The user must provide accurate and complete data to ensure a quality experience on the site. CloudWav Production reserves the right to reject or suspend user accounts if false or non-compliant information is provided."
+    },
+    "artistRegistration": {
+      "title": "Artist Registration on the Platform",
+      "content": "Artist registration is available to all artists through the site, and requires accurate and complete personal information, along with an official identity document. CloudWav Production reserves the right to reject or suspend any registration that does not meet the required conditions. Registering as an artist on the platform grants the right to digitally broadcast uploaded works, while the artist remains the legal owner of all their content. The artist has the right to modify or update their profile and musical content at any time."
+    },
+    "contracting": {
+      "title": "Contracting with Artists within the Company",
+      "content": "The company offers the option to contract with artists as official partners to provide exceptional production and promotion services. Full personal information and an official identity document are required for contracting. Contract requests are reviewed by CloudWav Production's management, and contracts are executed based on separate agreements defining the rights and responsibilities of both parties."
+    },
+    "videoPlatform": {
+      "title": "Artist Registration on the Video Platform",
+      "content": "Registration on the video platform is for artists offering services such as promotional videos and personalized video greetings. The artist must provide accurate personal data and official identity verification. Registering on the video platform grants the artist the right to receive video requests from clients, with pricing set at their discretion. After the client confirms and pays for the request, the artist receives 70% of the amount, while CloudWav Production retains 30%."
+    },
+    "dataCollection": {
+      "title": "Data We Collect",
+      "content": "Personal information (e.g., name, email, phone number, account data). Payment information when subscribing to paid services (without storing card data directly). Usage data such as visited pages, device type, and approximate geographical location. Cookies are not currently used. All data is handled with strict confidentiality according to the company's privacy policy."
+    },
+    "dataUsage": {
+      "title": "How We Use the Data",
+      "content": "Data is used to provide services such as content publishing, management, and user behavior analysis to improve the site experience. Used in advertising and marketing to display personalized content based on user interests. Used to ensure security and detect suspicious activity to prevent fraud."
+    },
+    "digitalRights": {
+      "title": "Digital Rights and Content Protection",
+      "content": "All digital rights of uploaded content remain the property of the artist; artist registration only grants CloudWav Production the right to digitally broadcast the uploaded works. Advanced technologies are used to prevent piracy and violations, and digital content protection services are available. Artists can subscribe to a platform management service or request full protection based on agreements."
+    },
+    "advertising": {
+      "title": "Advertising and Additional Services Policy",
+      "content": "Site services are provided under the full scope of CloudWav Production's services without internal ads for subscribers. Artists can request additional marketing services to promote their content via paid ad campaigns or customized promotional strategies. All advertising and marketing agreements are formalized through official contracts ensuring transparency and rights protection."
+    },
+    "payments": {
+      "title": "Payments and Refund Policy",
+      "content": "All payments made through the site are final and non-refundable after accepting the service's specific terms and conditions. CloudWav Production is not responsible for refunds after order confirmation, except in the following cases: If the requested service is unavailable or not delivered due to a technical or administrative error. In special humanitarian cases evaluated by the company's management. Payments are processed through secure systems without storing card information."
+    },
+    "dataProtection": {
+      "title": "Data Protection and Privacy",
+      "content": "CloudWav Production is committed to protecting all personal data and not sharing it with third parties unless with explicit consent or a legal request. The artist has the right to request full deletion of their data upon account or service cancellation."
+    },
+    "accountCancellation": {
+      "title": "Account or Service Cancellation",
+      "content": "The artist can request to cancel their account or service at any time with prior notice to the company. CloudWav Production is not obligated to restore the account or service after cancellation and may retain some data for legal or administrative purposes."
+    },
+    "modification": {
+      "title": "Modification of Terms and Conditions",
+      "content": "CloudWav Production reserves the right to modify these terms and conditions at any time without prior notice. Continued use of the account or service after any modifications constitutes full acceptance of the new terms."
+    },
+    "support": {
+      "title": "Contact and Technical Support",
+      "content": "Users can contact the support team to resolve any account or service-related issues. Support is available via email or the contact form on the website."
+    },
+    "security": {
+      "title": "Additional Security Notes",
+      "content": "Users must provide accurate data to ensure service quality. CloudWav Production is not responsible for any penalties imposed by streaming platforms due to violations. If a technical issue arises, the user must contact support immediately."
+    },
+    "legalWarning": {
+      "title": "Legal Warning",
+      "content": "Any violation of these terms may result in account or service suspension or cancellation without notice. CloudWav Production reserves the right to take legal action against users involved in fraudulent or illegal activities."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "content": "CloudWav Production – All rights reserved. Support email: support@cloudwavproduction.com. General contact: contact@cloudwavproduction.com. Official website: cloudwavproduction.com"
+    },
+    "footer": "Thank you for choosing CloudWav Production. We are here to support your creativity, protect your work, and help you succeed through advanced technology."
+  }
+}

@@ -1,0 +1,1121 @@
+{
+  "contact": {
+    "banner": {
+      "title": "تواصل معنا",
+      "subtitle": "نحن هنا لمساعدتك في احتياجات إنتاج الموسيقى",
+      "icon": "chatbubbles"
+    },
+    "phoneSupportTitle": "الدعم الهاتفي",
+    "phoneSupportSubtitle": "اتصل بنا للحصول على المساعدة الفورية",
+    "phoneSupportValue": "+201055030045",
+    "emailSupportTitle": "الدعم عبر البريد الإلكتروني",
+    "emailSupportSubtitle": "أرسل إلينا استفساراتك التفصيلية",
+    "emailSupportValue": "support@cloudwavproduction.com",
+    "locationSupportTitle": "زر مكتبنا",
+    "locationSupportSubtitle": "قابلنا شخصياً",
+    "locationSupportValue": "٢٢ شارع السواح، الزيتون، القاهرة، مصر",
+    "formTitle": "أرسل لنا رسالة",
+    "firstName": "الاسم الأول *",
+    "lastName": "اسم العائلة *",
+    "email": "البريد الإلكتروني *",
+    "phone": "رقم الهاتف",
+    "message": "أخبرنا عن مشروعك... *",
+    "sendButton": "إرسال الرسالة",
+    "sending": "جارٍ الإرسال...",
+    "alerts": {
+      "errorTitle": "خطأ",
+      "errorFields": "يرجى ملء جميع الحقول المطلوبة",
+      "invalidEmail": "يرجى إدخال بريد إلكتروني صالح",
+      "messageMinLength": "يجب أن تكون الرسالة 10 أحرف على الأقل",
+      "loginRequired": "يرجى تسجيل الدخول لإرسال الرسائل",
+      "successTitle": "نجاح!",
+      "successMessage": "تم إرسال رسالتك بنجاح.",
+      "errorMessage": "فشل في إرسال الرسالة. حاول مرة أخرى."
+    }
+  },
+  "faq": {
+    "banner": {
+      "title": "الأسئلة الشائعة",
+      "subtitle": "كل ما تحتاج معرفته عن كلاود ويف برودكشن",
+      "icon": "help-circle"
+    },
+    "title": "الأسئلة الشائعة",
+    "subtitle": "للإعلانات وإنتاج الموسيقى وخدمات المنصة والمزيد.",
+    "questions": {
+      "whatIsCloudWav": {
+        "question": "ما هي كلاود ويف برودكشن؟",
+        "answer": "كلاود ويف برودكشن هي منصة رقمية تقدم خدمات مهنية مثل الإعلانات وإنتاج الموسيقى وإدارة المنصات وإنتاج الفيديو."
+      },
+      "createAccount": {
+        "question": "كيف يمكنني إنشاء حساب على الموقع؟",
+        "answer": "انقر على 'إنشاء حساب'، أدخل التفاصيل، اختر نوع الحساب، وافق على الشروط، تحقق من بريدك الإلكتروني، ثم أدر ملفك الشخصي."
+      },
+      "artistAccount": {
+        "question": "كيف يعمل حساب الفنان على المنصة؟",
+        "answer": "رفع وإدارة أغانيك، الوصول للبث المباشر، طلب دعم الإنتاج، تلقي عروض الأحداث والحفلات."
+      },
+      "requestDedication": {
+        "question": "كيف يمكنني طلب فيديو إهداء أو إعلان من فنان؟",
+        "answer": "اختر الفنان، اختر نوع الفيديو، املأ التفاصيل (الاسم/الرسالة)، ادفع، واستلم خلال الوقت المحدد."
+      },
+      "bookArtist": {
+        "question": "هل يمكنني حجز فنان لحدث أو مناسبة؟",
+        "answer": "اختر نوع الحدث، أرسل الطلب مع التاريخ/الموقع/التفاصيل. سيتم التواصل معك لإنهاء التسعير."
+      },
+      "productionServices": {
+        "question": "كيف يمكنني الاستفادة من خدمات الإنتاج الفني والموسيقي؟",
+        "answer": "اختر الخدمة، أرسل المشروع (النمط/الميزانية)، وتواصل مع أفضل المحترفين."
+      },
+      "socialMediaServices": {
+        "question": "كيف تعمل خدمات وسائل التواصل الاجتماعي وإدارة المنصات؟",
+        "answer": "تشمل إدارة الحسابات، الإعلانات المدفوعة، استراتيجية النمو، حماية حقوق الطبع والنشر، والحقوق الرقمية."
+      },
+      "paymentMethods": {
+        "question": "كيف يمكنني الدفع للخدمات؟",
+        "answer": "الدفع عبر فيزا/ماستركارد، فودافون كاش (دول مختارة)، والتحويل المصرفي. مشفر للأمان."
+      },
+      "refundPolicy": {
+        "question": "هل يمكنني الحصول على استرداد بعد شراء خدمة؟",
+        "answer": "المدفوعات غير قابلة للاسترداد إلا في حالة منع مشكلة تقنية تسليم الخدمة."
+      },
+      "artistContract": {
+        "question": "كيف يمكنني توقيع عقد مع كلاود ويف برودكشن كفنان؟",
+        "answer": "أرسل الطلب والأعمال السابقة. عند الموافقة، سيتم توقيع عقد مع المزايا والقواعد."
+      },
+      "customerSupport": {
+        "question": "كيف يمكنني التواصل مع دعم العملاء؟",
+        "answer": "البريد الإلكتروني: support@cloudwavproduction.com، نموذج الاتصال، أو الدردشة المباشرة (إن وجدت)."
+      },
+      "accountSuspension": {
+        "question": "ماذا يحدث إذا تم تعليق حسابي؟",
+        "answer": "قد يتم تعليق الحسابات لانتهاك شروط الخدمة أو نشاط مشبوه. يمكن تقديم استئناف عبر الدعم."
+      }
+    },
+    "tips": {
+      "title": "* نصائح لاستخدام كلاود ويف برودكشن بشكل مهني:",
+      "content": "- تحقق دائماً من بريدك الإلكتروني للتحديثات.\n- استخدم خدمات الإنتاج والفيديو المدفوع ووسائل الإعلام لتعزيز المشاريع.\n- تواصل مع الدعم للاستفسارات الإضافية."
+    },
+    "legalWarning": {
+      "title": "تحذير قانوني:",
+      "content": "انتهاك قواعد المنصة قد يؤدي إلى التعليق أو الإغلاق. المدفوعات غير قابلة للاسترداد إلا في الحالات المذكورة. قد تقوم كلاود ويف برودكشن بتحديث الشروط دون إشعار مسبق."
+    },
+    "contactButton": "اتصل بنا"
+  },
+  "auth": {
+    "success": "نجح",
+    "error": "خطأ",
+    "loading": "جاري التحميل...",
+    "googleLoginSuccess": "تم تسجيل الدخول بجوجل بنجاح!",
+    "googleLoginError": "فشل تسجيل الدخول بجوجل. يرجى المحاولة مرة أخرى.",
+    "loginInitError": "فشل في بدء تسجيل الدخول. يرجى المحاولة مرة أخرى.",
+    "login": {
+      "title": "مرحباً بك في كلاود ويف",
+      "subtitle": "مرحباً بعودتك! يرجى تسجيل الدخول إلى حسابك",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "forgotPassword": "نسيت كلمة المرور؟",
+      "signIn": "تسجيل الدخول",
+      "orSignInWith": "أو سجل الدخول باستخدام",
+      "continueWithGoogle": "المتابعة مع جوجل",
+      "noAccount": "ليس لديك حساب؟ سجل الآن",
+      "dontHaveAccount": "ليس لديك حساب؟",
+      "signUp": "سجل الآن",
+      "alerts": {
+        "loginSuccess": "تم تسجيل الدخول بنجاح 🎉",
+        "loginSuccessMessage": "مرحباً بك في كلاود ويف",
+        "loginFailed": "فشل تسجيل الدخول",
+        "loginFailedMessage": "حدث خطأ ما"
+      }
+    },
+    "register": {
+      "title": "التسجيل في كلاود ويف",
+      "subtitle": "أنشئ حسابك للبدء",
+      "fullName": "أدخل اسمك",
+      "email": "البريد الإلكتروني",
+      "birthDate": "اختر تاريخ الميلاد",
+      "phone": "رقم الهاتف",
+      "password": "كلمة المرور",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "signUp": "التسجيل",
+      "haveAccount": "لديك حساب بالفعل؟ سجل الدخول",
+      "alreadyHaveAccount": "لديك حساب بالفعل؟",
+      "signIn": "سجل الدخول",
+      "alerts": {
+        "registerSuccess": "تم إنشاء الحساب بنجاح 🎉",
+        "registerSuccessMessage": "يرجى التحقق من بريدك الإلكتروني برمز OTP.",
+        "registerFailed": "فشل التسجيل",
+        "registerFailedMessage": "حدث خطأ ما"
+      }
+    },
+    "forgotPassword": {
+      "title": "نسيت كلمة المرور",
+      "subtitle": "أدخل عنوان بريدك الإلكتروني وسنرسل لك رمز التحقق لإعادة تعيين كلمة المرور",
+      "email": "أدخل بريدك الإلكتروني",
+      "sendOTP": "إرسال رمز التحقق",
+      "rememberPassword": "تتذكر كلمة المرور؟",
+      "backToLogin": "العودة لتسجيل الدخول",
+      "alerts": {
+        "otpSent": "تم إرسال رمز التحقق بنجاح",
+        "otpSentMessage": "يرجى التحقق من بريدك الإلكتروني برمز التحقق.",
+        "otpFailed": "فشل في إرسال رمز التحقق",
+        "otpFailedMessage": "حدث خطأ ما"
+      }
+    },
+    "resetPassword": {
+      "title": "إعادة تعيين كلمة المرور",
+      "subtitle": "أدخل رمز التحقق المرسل إلى بريدك الإلكتروني وأنشئ كلمة مرور جديدة",
+      "verificationCode": "رمز التحقق",
+      "newPassword": "كلمة المرور الجديدة",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "resetPassword": "إعادة تعيين كلمة المرور",
+      "backToLogin": "تتذكر كلمة المرور؟",
+      "signIn": "سجل الدخول",
+      "alerts": {
+        "passwordMismatch": "كلمات المرور غير متطابقة",
+        "passwordMismatchMessage": "يرجى المحاولة مرة أخرى",
+        "resetSuccess": "تم إعادة تعيين كلمة المرور بنجاح",
+        "resetSuccessMessage": "يرجى التحقق من بريدك الإلكتروني برمز التحقق.",
+        "resetFailed": "فشل إعادة تعيين كلمة المرور",
+        "resetFailedMessage": "حدث خطأ ما"
+      }
+    },
+    "validation": {
+      "fullNameRequired": "الاسم الكامل مطلوب",
+      "nameRequired": "الاسم مطلوب",
+      "emailRequired": "البريد الإلكتروني مطلوب",
+      "invalidEmail": "بريد إلكتروني غير صالح",
+      "emailInvalid": "عنوان بريد إلكتروني غير صالح",
+      "birthDateRequired": "تاريخ الميلاد مطلوب",
+      "phoneRequired": "رقم الهاتف مطلوب",
+      "phoneInvalid": "رقم هاتف غير صالح",
+      "passwordRequired": "كلمة المرور مطلوبة",
+      "passwordMinLength": "كلمة المرور يجب أن تكون 6 أحرف على الأقل",
+      "passwordMaxLength": "كلمة المرور يجب أن تكون أقل من 128 حرف",
+      "confirmPasswordRequired": "تأكيد كلمة المرور مطلوب",
+      "passwordsMustMatch": "كلمات المرور يجب أن تتطابق",
+      "passwordsDoNotMatch": "كلمات المرور غير متطابقة",
+      "fullNameMinLength": "الاسم يجب أن يكون حرفين على الأقل",
+      "fullNameMaxLength": "الاسم يجب أن يكون أقل من 50 حرف",
+      "urlInvalid": "تنسيق رابط غير صالح"
+    }
+  },
+  "services": {
+    "main": {
+      "title": "خدماتنا",
+      "subtitle": "حلول شاملة لتعزيز حياتك المهنية الإبداعية وأعمالك",
+      "comingSoon": "قريباً"
+    },
+    "musicDistribution": {
+      "title": "توزيع الموسيقى",
+      "subtitle": "توزيع موسيقىك إلى جميع المنصات المصرح بها في العالم",
+      "description": "نحن نوفر كل ما تحتاجه لإنشاء أغانيك من البداية إلى النهاية. سواء كنت فناناً ناشئاً أو محترفاً، خدماتنا مصممة لمساعدتك في تقديم أفضل ما لديك بأعلى جودة.",
+      "pricing": "الأسعار",
+      "contactUs": "اتصل بنا",
+      "ourServicesInclude": "تشمل خدماتنا:",
+      "letsTalkTitle": "دعنا نتحدث عن شيء مميز",
+      "form": {
+        "name": "اسمك",
+        "email": "بريدك الإلكتروني",
+        "projectDetails": "تفاصيل المشروع",
+        "sendMessage": "إرسال الرسالة",
+        "submit": "إرسال",
+        "submitting": "جاري الإرسال..."
+      },
+      "modal": {
+        "title": "طلب الخدمة",
+        "close": "✕",
+        "form": {
+          "name": "الاسم",
+          "email": "البريد الإلكتروني",
+          "phone": "الهاتف",
+          "whatsappNumber": "رقم الواتساب",
+          "details": "التفاصيل",
+          "selectOptions": "اختر خياراً واحداً أو أكثر:",
+          "selectSingOption": "اختر خياراً:",
+          "submit": "إرسال",
+          "submitting": "جاري الإرسال...",
+          "nameRequired": "الاسم مطلوب (حد أدنى حرفين)",
+          "emailRequired": "البريد الإلكتروني مطلوب",
+          "emailInvalid": "يرجى إدخال عنوان بريد إلكتروني صحيح",
+          "phoneRequired": "رقم الهاتف مطلوب (حد أدنى 10 أرقام)"
+        },
+        "options": {
+          "voiceRecording": "تسجيل الصوت",
+          "songWriting": "كتابة الأغنية",
+          "musicProduction": "إنتاج الموسيقى",
+          "videoFilming": "تصوير الفيديو",
+          "creatingFullSong": "إنشاء أغنية كاملة",
+          "creatingSongWithClip": "إنشاء أغنية مع فيديو كليب"
+        },
+        "singOptions": {
+          "singMyself": "سأغنيها بنفسي",
+          "needSpecific": "أحتاج إلى شخص محدد"
+        },
+        "alerts": {
+          "successTitle": "تم إرسال الطلب بنجاح",
+          "successMessage": "تم إرسال طلب الخدمة الموسيقية بنجاح. سنتواصل معك قريباً.",
+          "errorTitle": "فشل في إرسال الطلب",
+          "errorMessage": "حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.",
+          "validationTitle": "خطأ في التحقق",
+          "validationMessage": "يرجى ملء جميع الحقول المطلوبة بشكل صحيح."
+        }
+      }
+    },
+    "platformManagement": {
+      "title": "إدارة المنصات",
+      "subtitle": "إدارة مهنية لحضورك الرقمي عبر المنصات",
+      "description": "إنشاء وإدارة منصات للفنانين المستقلين، حماية الملكية وتأمين أرباحهم بحلول مهنية.",
+      "pricing": "الأسعار",
+      "getStarted": "ابدأ الآن",
+      "whyChooseUs": "لماذا تختارنا؟",
+      "modal": {
+        "title": "طلب الخدمة",
+        "close": "✕",
+        "submit": "إرسال الآن",
+        "sending": "جارٍ الإرسال...",
+        "fields": {
+          "name": {
+            "label": "اسمك",
+            "placeholder": "أدخل اسمك"
+          },
+          "email": {
+            "label": "بريدك الإلكتروني",
+            "placeholder": "أدخل بريدك الإلكتروني"
+          },
+          "phone": {
+            "label": "رقم الهاتف",
+            "placeholder": "أدخل رقم هاتفك"
+          },
+          "whatsapp": {
+            "label": "رقم الواتساب",
+            "placeholder": "أدخل رقم الواتساب"
+          },
+          "platform": {
+            "label": "المنصة",
+            "placeholder": "أدخل المنصة"
+          },
+          "social": {
+            "label": "روابط وسائل التواصل الاجتماعي",
+            "placeholder": "أدخل الروابط الاجتماعية"
+          },
+          "details": {
+            "label": "التفاصيل",
+            "placeholder": "أدخل تفاصيل إضافية"
+          }
+        },
+        "validation": {
+          "nameRequired": "الاسم مطلوب",
+          "invalidEmail": "بريد إلكتروني غير صالح",
+          "phoneRequired": "رقم الهاتف مطلوب"
+        },
+        "alerts": {
+          "successTitle": "تم إرسال الطلب بنجاح",
+          "successMessage": "تم إرسال طلب الخدمة بنجاح. سنتواصل معك قريباً.",
+          "errorTitle": "فشل في إرسال الطلب",
+          "errorMessage": "حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى."
+        }
+      },
+      "features": {
+        "artistProfile": {
+          "title": "ملف الفنان",
+          "description": "تخصيص وعرض ملف الفنان الخاص بك على منصتنا."
+        },
+        "providingRealJob": {
+          "title": "تقديم وظائف حقيقية",
+          "description": "افتح فرص عمل حقيقية من خلال منصتنا."
+        },
+        "directDownload": {
+          "title": "تحميل مباشر",
+          "description": "استمتع بتحميلات آمنة وسريعة في أي وقت."
+        },
+        "dataSecurity": {
+          "title": "أمان البيانات",
+          "description": "حماية المحتوى والملكية الفكرية بأمان على مستوى المؤسسات."
+        },
+        "ensuringSuccessful": {
+          "title": "ضمان النجاح",
+          "description": "ضمان استلام آمن وفي الوقت المحدد للأرباح في جميع أنحاء العالم."
+        }
+      }
+    },
+    "socialMedia": {
+      "title": "وسائل التواصل الاجتماعي",
+      "subtitle": "خدمات التسويق الاستراتيجي لوسائل التواصل الاجتماعي وإنشاء المحتوى",
+      "description": "وجود قوي على وسائل التواصل الاجتماعي ضروري—سواء لشركة ناشئة محلية أو مؤسسة عالمية. يتجاوز النشر بناء الثقة وتعزيز الرؤية والتواصل العميق مع جمهورك.",
+      "specialist": "متخصص وسائل التواصل الاجتماعي",
+      "getStarted": "ابدأ الآن",
+      "faq": "الأسئلة الشائعة",
+      "whyChooseUs": "لماذا تختارنا؟",
+      "services": {
+        "creatingPlatforms": {
+          "title": "إنشاء وتوثيق المنصات",
+          "description": "نساعدك في إنشاء وإدارة فيسبوك وإنستغرام وتويتر ولينكد إن وتيك توك ويوتيوب والمزيد.",
+          "price": "$20",
+          "type": "verify social media accounts"
+        },
+        "recoverAccounts": {
+          "title": "استعادة الحسابات المغلقة",
+          "description": "نستعيد الحسابات المغلقة أو المعطلة ونعيد الحسابات المحذوفة بسرعة.",
+          "price": "$30",
+          "type": "recover social media account"
+        },
+        "sponsoredAds": {
+          "title": "إنشاء إعلانات مدفوعة",
+          "description": "ننشئ إعلانات على جوجل إعلانات وفيسبوك وتيك توك ويوتيوب وسناب شات والمزيد.",
+          "price": "$15",
+          "type": "Sponsored ads"
+        }
+      },
+      "getItNow": "احصل عليه الآن"
+    },
+    "clothesStore": {
+      "title": "متجر الملابس",
+      "subtitle": "أزياء وملابس فاخرة للفنانين والمبدعين",
+      "modal": {
+        "title": "تابع متجر ملابسنا",
+        "close": "إغلاق"
+      }
+    },
+    "programmingServices": {
+      "title": "خدمات البرمجة",
+      "subtitle": "تطوير برامج مخصصة وحلول تقنية"
+    },
+    "tiktokAgency": {
+      "title": "وكالة تيك توك",
+      "subtitle": "استراتيجيات التسويق الاحترافية لتيك توك والمحتوى الفيروسي"
+    },
+    "servicesData": {
+      "voiceRecording": {
+        "title": "تسجيل صوت احترافي",
+        "description": "سجل صوتك في استوديو مجهز بأحدث التقنيات، مع مهندس صوتي لضمان الوضوح والجودة العالية."
+      },
+      "songWriting": {
+        "title": "كتابة كلمات الأغنية",
+        "description": "نساعدك في كتابة كلمات تعبر عنك، تناسب أسلوبك، وتوصل رسالتك."
+      },
+      "musicProduction": {
+        "title": "إنتاج وتوزيع الموسيقى",
+        "description": "موسيقى أصلية وتوزيع احترافي من قبل منتجين وعازفين ذوي خبرة، عبر أنماط وأجناس مختلفة."
+      },
+      "videoShooting": {
+        "title": "تصوير فيديو موسيقي احترافي",
+        "description": "صور فيديو موسيقي عالي الجودة مع فريق إخراج وتصوير متخصص، يشمل الإضاءة والتحرير والتأثيرات البصرية."
+      },
+      "completeSong": {
+        "title": "إنشاء أغنية كاملة",
+        "description": "من الكلمات والتأليف إلى التسجيل والتوزيع والماسترينج—نقدم أغنية مكتملة وجاهزة للنشر."
+      },
+      "fullPackage": {
+        "title": "باقة كاملة: أغنية وفيديو موسيقي",
+        "description": "باقة شاملة تشمل إنتاج الأغنية وفيديو كليب عالي الجودة، مع تنسيق كامل بين جميع عناصر المشروع."
+      }
+    },
+    "servicesSection": {
+      "title": "حلول مرضية",
+      "subtitle": "أفضل الخدمات التي نقدمها",
+      "services": {
+        "musicDistribution": {
+          "title": "توزيع الموسيقى",
+          "description": "نضمن وصول موسيقاك للجمهور المناسب، أينما كانوا."
+        },
+        "platformManagement": {
+          "title": "إدارة المنصات",
+          "description": "رفع المقطوعات والألبومات والمرئيات لجميع المنصات الرئيسية."
+        },
+        "socialMedia": {
+          "title": "وسائل التواصل الاجتماعي",
+          "description": "منشورات وقصص إبداعية للتواصل مع المعجبين."
+        },
+        "clothesStore": {
+          "title": "متجر الملابس",
+          "description": "أزياء عصرية مع توصيل سريع وإرجاع سهل."
+        },
+        "tiktokAgency": {
+          "title": "وكالة تيك توك",
+          "description": "نساعد المبدعين في إدارة حسابات تيك توك والوصول لجمهور أوسع."
+        },
+        "Programming": {
+          "title": "خدمات البرمجة",
+          "description": "تطوير مواقع وتطبيقات وبرامج احترافي مُصمم خصيصًا لتلبية احتياجاتك."
+        }
+      },
+      "buttons": {
+        "learnMore": "اعرف المزيد",
+        "comingSoon": "قريباً"
+      }
+    }
+  },
+  "welcome": {
+    "slides": {
+      "slide1": {
+        "title": "استمع للموسيقى في أي وقت",
+        "description": "الفنانون الذين نمثلهم هم من أنجح الفنانين في رومانيا وكانوا أيضاً اختراقاً كبيراً."
+      },
+      "slide2": {
+        "title": "اكتشف فنانين جدد",
+        "description": "استكشف المواهب الرائجة واختبر الترفيه الطازج في أي وقت."
+      },
+      "slide3": {
+        "title": "ابق متصلاً في كل مكان",
+        "description": "استمتع بالموسيقى والعروض على جميع أجهزتك بنقرة واحدة."
+      }
+    },
+    "buttons": {
+      "next": "التالي",
+      "getStarted": "ابدأ الآن"
+    }
+  },
+  "home": {
+    "brand": "كلاود ويف",
+    "hero": {
+      "title": "اعثر على إيقاعك..",
+      "subtitle": "حرر عالمك الصوتي"
+    },
+    "buttons": {
+      "play": "تشغيل",
+      "design": "تصميم"
+    },
+    "sections": {
+      "trendingSongs": "الأغاني الرائجة"
+    }
+  },
+  "common": {
+    "error": "خطأ",
+    "success": "نجح",
+    "fillRequiredFields": "يرجى ملء جميع الحقول المطلوبة",
+    "somethingWentWrong": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "submitting": "جارٍ الإرسال...",
+    "imagePickerError": "فشل في اختيار الصورة",
+    "imageSelected": "تم اختيار الصورة",
+    "ok": "موافق",
+    "retry": "حاول مرة أخرى",
+    "cancel": "إلغاء",
+    "audioFocusCallMessage": "الصوت مستخدم حالياً من قبل تطبيق آخر (مثل مكالمة هاتفية أو اجتماع فيديو). يرجى إنهاء المكالمة أو إغلاق تطبيقات الصوت الأخرى والمحاولة مرة أخرى.",
+    "attempt": "محاولة",
+    "retrying": "جارٍ المحاولة...",
+    "audioFocusSuccessMessage": "تم الحصول على صلاحية الصوت بنجاح. يمكنك الآن تشغيل الموسيقى."
+  },
+  "famousArtist": {
+    "title": "إضافة فنان",
+    "submit": "إرسال الطلب",
+    "requestSubmitted": "تم إرسال طلبك بنجاح!",
+    "modal": {
+      "title": "طلب فنان مشهور",
+      "close": "✕"
+    },
+    "sections": {
+      "personalInfo": "المعلومات الشخصية",
+      "professionalInfo": "المعلومات المهنية",
+      "documents": "المستندات"
+    },
+    "fields": {
+      "name": "الاسم الكامل",
+      "email": "عنوان البريد الإلكتروني",
+      "phone": "رقم الهاتف",
+      "whatsapp": "رقم الواتساب",
+      "division": "قسم الموسيقى",
+      "socialLinks": "روابط وسائل التواصل الاجتماعي",
+      "details": "تفاصيل إضافية",
+      "idCard": "صورة الهوية",
+      "profileImage": "صورة الملف الشخصي"
+    },
+    "placeholders": {
+      "name": "أدخل اسمك الكامل",
+      "email": "أدخل عنوان بريدك الإلكتروني",
+      "phone": "أدخل رقم هاتفك",
+      "whatsapp": "أدخل رقم واتسابك",
+      "division": "اختر قسم الموسيقى الخاص بك",
+      "socialLinks": "أدخل روابط وسائل التواصل الاجتماعي",
+      "details": "أخبرنا المزيد عن نفسك",
+      "selectIdCard": "اختر صورة الهوية",
+      "selectProfile": "اختر صورة الملف الشخصي"
+    },
+    "divisions": {
+      "rap": "راب",
+      "pop": "بوب",
+      "blues": "بلوز",
+      "rock": "روك",
+      "mahraganat": "مهرجان",
+      "jazz": "جاز",
+      "metal": "ميتال وهافي ميتال",
+      "sonata": "سوناتا",
+      "symphony": "سيمفونية",
+      "orchestra": "أوركسترا",
+      "concerto": "كونشيرتو"
+    },
+    "imageSelected": "تم اختيار الصورة",
+    "uploadSuccess": "تم اختيار صورة {{type}} بنجاح",
+    "selectionFailed": "فشل الاختيار",
+    "unableToSelect": "تعذر اختيار صورة {{type}}. يرجى المحاولة مرة أخرى.",
+    "tapToChange": "اضغط للتغيير",
+    "tapToSelect": "اضغط للاختيار",
+    "alerts": {
+      "successTitle": "تم إرسال الطلب",
+      "successMessage": "تم إرسال طلب الفنان المشهور بنجاح",
+      "errorTitle": "فشل الطلب",
+      "errorMessage": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+      "networkError": "خطأ في الشبكة. يرجى التحقق من اتصالك بالإنترنت.",
+      "timeoutError": "انتهت مهلة الطلب. يرجى المحاولة مرة أخرى.",
+      "unauthorizedError": "انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.",
+      "forbiddenError": "تم رفض الوصول. يرجى التحقق من صلاحياتك.",
+      "notFoundError": "الخدمة غير موجودة. يرجى المحاولة لاحقاً.",
+      "serverError": "خطأ في الخادم. يرجى المحاولة لاحقاً."
+    },
+    "validation": {
+      "phoneMustBe11Digits": "رقم الهاتف يجب أن يكون 11 رقم بالضبط",
+      "whatsappMustBe11Digits": "رقم الواتساب يجب أن يكون 11 رقم بالضبط"
+    }
+  },
+  "drawer": {
+    "sections": {
+      "navigation": "التنقل",
+      "account": "الحساب"
+    },
+    "items": {
+      "home": "الرئيسية",
+      "contact": "اتصل",
+      "faq": "الأسئلة الشائعة",
+      "services": "الخدمات",
+      "profile": "الملف الشخصي",
+      "login": "تسجيل الدخول",
+      "register": "إنشاء حساب",
+      "logout": "تسجيل الخروج",
+      "loggingOut": "جارٍ تسجيل الخروج",
+      "creators": "المبدعون",
+      "language": "اللغة",
+      "policy": "السياسة",
+      "terms": "الشروط"
+    },
+    "footer": {
+      "brand": "كلاود ويف برودكشن",
+      "version": "الإصدار {{version}}"
+    }
+  },
+  "otp": {
+    "title": "تحقق من حسابك",
+    "subtitle": "أدخل رمز التحقق المكون من 6 أرقام المرسل إلى بريدك الإلكتروني.",
+    "placeholder": "أدخل رمز التحقق",
+    "verifyButton": "تحقق",
+    "verifying": "جارٍ التحقق...",
+    "alerts": {
+      "errorTitle": "خطأ",
+      "invalidOTP": "يرجى إدخال رمز تحقق صحيح مكون من 6 أرقام.",
+      "verificationSuccess": "تم التحقق من الحساب 🎉",
+      "verificationFailed": "فشل التحقق",
+      "verificationFailedMessage": "حدث خطأ ما"
+    }
+  },
+  "profile": {
+    "auth": {
+      "welcome": "مرحباً بك في",
+      "appName": "كلاود ويف",
+      "subtitle": "اكتشف الميزات المذهلة وتواصل مع العالم",
+      "login": "تسجيل الدخول",
+      "register": "إنشاء حساب",
+      "terms": "بالمتابعة، أنت توافق على شروطنا وسياسة الخصوصية"
+    },
+    "user": {
+      "videoCreatorProfile": "ملف المبدع الفيديوي",
+      "editProfile": "تعديل الملف الشخصي",
+      "fullName": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "saveChanges": "حفظ التغييرات",
+      "fullNameRequired": "الاسم الكامل مطلوب",
+      "emailRequired": "البريد الإلكتروني مطلوب",
+      "invalidEmail": "عنوان بريد إلكتروني غير صحيح",
+      "passwordRequired": "كلمة المرور مطلوبة",
+      "passwordMinLength": "كلمة المرور يجب أن تكون 6 أحرف على الأقل",
+      "confirmPasswordRequired": "تأكيد كلمة المرور مطلوب",
+      "passwordMismatch": "كلمات المرور غير متطابقة",
+      "imageRequired": "صورة الملف الشخصي مطلوبة للفنانين والمبدعين",
+      "addProfileImage": "إضافة صورة الملف الشخصي",
+      "changeImage": "تغيير الصورة",
+      "selectImage": "اختيار صورة",
+      "removeImage": "إزالة",
+      "imageHint": "مستحسن: صورة مربعة، JPG أو PNG",
+      "permissionDenied": "إذن الوصول لمكتبة الوسائط مطلوب!",
+      "profileUpdated": "تم تحديث الملف الشخصي بنجاح",
+      "userUpdated": "تم تحديث المستخدم بنجاح",
+      "updateFailed": "فشل التحديث",
+      "somethingWentWrong": "حدث خطأ ما",
+      "addPhoto": "إضافة صورة",
+      "quickActions": "إجراءات سريعة",
+      "updatePricing": "تحديث الأسعار",
+      "manageSongs": "إدارة الأغاني",
+      "profileInformation": "معلومات الملف الشخصي",
+      "accountType": "نوع الحساب",
+      "security": "الأمان",
+      "newPasswordOptional": "كلمة المرور",
+      "confirmNewPassword": "تأكيد كلمة المرور",
+      "enterNewPassword": "أدخل كلمة مرور جديدة",
+      "confirmYourNewPassword": "أكد كلمة المرور الجديدة",
+      "resetChanges": "إعادة تعيين التغييرات",
+      "loading": "جارٍ التحميل...",
+      "retry": "حاول مرة أخرى",
+      "error": "حدث خطأ ما",
+      "profileUpdatedTextOnly": "تم تحديث الملف الشخصي (النص فقط)",
+      "imageUploadFailed": "فشل رفع الصورة، لكن تم تحديث الحقول النصية بنجاح",
+      "sessionExpired": "انتهت صلاحية الجلسة",
+      "sessionExpiredMessage": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+      "logout": "تسجيل الخروج",
+      "loggedOut": "تم تسجيل الخروج",
+      "loggedOutMessage": "تم تسجيل خروجك بنجاح",
+      "logoutError": "خطأ في تسجيل الخروج",
+      "logoutErrorMessage": "حدث خطأ أثناء تسجيل الخروج",
+      "updateSuccess": "تم التحديث بنجاح",
+      "updateSuccessMessage": "تم تحديث الملف الشخصي بنجاح",
+      "updateFailedMessage": "حدث خطأ ما"
+    },
+    "famousArtist": {
+      "imageSelected": "تم اختيار الصورة",
+      "uploadSuccess": "تم اختيار صورة {{type}} بنجاح",
+      "selectionFailed": "فشل الاختيار",
+      "unableToSelect": "تعذر اختيار صورة {{type}}. يرجى المحاولة مرة أخرى.",
+      "tapToChange": "اضغط للتغيير",
+      "tapToSelect": "اضغط للاختيار",
+      "alerts": {
+        "successTitle": "تم إرسال الطلب",
+        "successMessage": "تم إرسال طلب الفنان المشهور بنجاح",
+        "errorTitle": "فشل الطلب",
+        "errorMessage": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+        "networkError": "خطأ في الشبكة. يرجى التحقق من اتصالك بالإنترنت.",
+        "timeoutError": "انتهت مهلة الطلب. يرجى المحاولة مرة أخرى.",
+        "unauthorizedError": "انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.",
+        "forbiddenError": "تم رفض الوصول. يرجى التحقق من صلاحياتك.",
+        "notFoundError": "الخدمة غير موجودة. يرجى المحاولة لاحقاً.",
+        "serverError": "خطأ في الخادم. يرجى المحاولة لاحقاً."
+      },
+      "validation": {
+        "phoneMustBe11Digits": "رقم الهاتف يجب أن يكون 11 رقم بالضبط",
+        "whatsappMustBe11Digits": "رقم الواتساب يجب أن يكون 11 رقم بالضبط"
+      }
+    },
+    "dashboard": {
+      "welcomeBack": "مرحباً بعودتك!",
+      "stats": "إحصائياتك",
+      "posts": "المنشورات",
+      "followers": "المتابعون",
+      "following": "المتابَعون",
+      "menu": "القائمة",
+      "editProfile": "تعديل الملف الشخصي",
+      "editProfileSubtitle": "حدث معلوماتك الشخصية",
+      "settings": "الإعدادات",
+      "settingsSubtitle": "تفضيلات التطبيق والخصوصية",
+      "notifications": "الإشعارات",
+      "notificationsSubtitle": "إدارة إشعاراتك",
+      "helpSupport": "المساعدة والدعم",
+      "helpSupportSubtitle": "احصل على المساعدة وتواصل مع الدعم",
+      "about": "حول",
+      "aboutSubtitle": "إصدار التطبيق والمعلومات",
+      "logout": "تسجيل الخروج",
+      "addNew": "ميزة إضافة محتوى جديد",
+      "defaultName": "جون دو",
+      "defaultEmail": "john.doe@example.com",
+      "alerts": {
+        "editProfileTitle": "تعديل الملف الشخصي",
+        "editProfileMessage": "ميزة تعديل الملف الشخصي",
+        "settingsTitle": "الإعدادات",
+        "settingsMessage": "ميزة الإعدادات",
+        "notificationsTitle": "الإشعارات",
+        "notificationsMessage": "ميزة الإشعارات",
+        "helpTitle": "المساعدة",
+        "helpMessage": "ميزة المساعدة والدعم",
+        "aboutTitle": "حول",
+        "aboutMessage": "ميزة حول",
+        "addTitle": "إضافة",
+        "addMessage": "ميزة إضافة محتوى جديد"
+      }
+    }
+  },
+  "pricing": {
+    "title": "خطط الأسعار",
+    "subtitle": "اختر الخطة المثالية التي تناسب احتياجاتك، وافتح الإمكانات الكاملة لمهنتك الآن",
+    "toggle": {
+      "monthly": "شهري",
+      "yearly": "سنوي",
+      "savings": "وفر 20%"
+    },
+    "periods": {
+      "monthly": "/شهر",
+      "yearly": "/سنة"
+    },
+    "savings": "وفر ${{amount}} سنوياً",
+    "getStarted": "ابدأ الآن",
+    "plans": {
+      "basic": "أساسي",
+      "starter": "مبتدئ",
+      "proTune": "احترافي"
+    },
+    "features": {
+      "unlimitedListening": "استماع غير محدود",
+      "unlimitedDownloading": "تحميل غير محدود",
+      "noAds": "بدون إعلانات",
+      "directDownloads": "تحميل مباشر",
+      "easierBrowsing": "تصفح أسهل",
+      "contentProtection": "حماية المحتوى وأمان حقوق الطبع والنشر خلال فترة العقد",
+      "ensuringSuccessfulRevenue": "ضمان الوصول الناجح للإيرادات",
+      "protectingArtistPlatforms": "حماية وتطوير منصات الفنان",
+      "customizingArtistProfile": "تخصيص ملف فنان على منصتنا",
+      "providingRealJobs": "تقديم فرص عمل حقيقية من خلال منصتنا",
+      "exclusiveMarketing": "رفع المحتوى لجميع منصاتنا الرسمية (خدمة تسويق حصرية)"
+    }
+  },
+  "creators": {
+    "title": "استكشف المبدعين",
+    "subtitle": "فيديوهات شخصية من نجومك المفضلين",
+    "joinUs": "انضم إلينا",
+    "vipCreators": "المبدعون المميزون",
+    "topCreators": "أفضل المبدعين",
+    "orderNow": "اطلب الآن",
+    "private": "خاص",
+    "business": "تجاري",
+    "loading": "جارٍ تحميل المبدعين...",
+    "noCreators": "لا يوجد مبدعون متاحون",
+    "order": {
+      "alerts": {
+        "successTitle": "تم إرسال الطلب بنجاح",
+        "successMessage": "تم إرسال طلب الفيديو الشخصي بنجاح. سنتواصل معك قريباً.",
+        "errorTitle": "فشل في إرسال الطلب",
+        "errorMessage": "حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى."
+      }
+    }
+  },
+  "song": {
+    "songNotFound": "الأغنية غير موجودة",
+    "goBack": "العودة",
+    "playbackError": "خطأ في التشغيل",
+    "playbackSuccess": "الصوت جاهز",
+    "playbackErrorMessage": "لا يمكن تشغيل/إيقاف الصوت",
+    "searchPlaceholder": "ابحث عن المبدعين بالاسم أو الفئة...",
+    "searchingCreators": "جارٍ البحث عن المبدعين...",
+    "noResultsFound": "لم يتم العثور على نتائج",
+    "noResultsMessage": "لم يتم العثور على مبدعين لـ \"{{query}}\". جرب مصطلح بحث مختلف.",
+    "startSearching": "ابدأ البحث",
+    "startSearchingMessage": "ابحث عن المبدعين المفضلين لديك بالاسم أو تصفح حسب الفئة",
+    "popularCategories": "الفئات الشائعة",
+    "searchResults": "نتائج البحث",
+    "loading": "جارٍ التحميل...",
+    "plays": "المشاهدات",
+    "likes": "الإعجابات",
+    "noAudioAvailable": "لا يوجد صوت متاح",
+    "likeError": "خطأ في تبديل الإعجاب",
+    "likeErrorMessage": "يرجى تسجيل الدخول والمحاولة مرة أخرى.",
+    "categories": {
+      "all": "الكل",
+      "actor": "الممثلون",
+      "musician": "الموسيقيون",
+      "content": "منشئو المحتوى",
+      "youtuber": "مبدعو يوتيوب",
+      "athlete": "الرياضيون",
+      "public": "الشخصيات العامة",
+      "tiktoker": "مبدعو تيك توك"
+    },
+    "categoryDescriptions": {
+      "actor": "نجوم السينما والتلفزيون",
+      "musician": "الفنانون والمطربون",
+      "youtuber": "منشئو المحتوى",
+      "tiktoker": "نجوم الفيديو القصير"
+    }
+  },
+  "updatePrice": {
+    "title": "تحديث السعر",
+    "privatePrice": "السعر الخاص",
+    "businessPrice": "السعر التجاري",
+    "privatePricePlaceholder": "أدخل السعر الخاص",
+    "businessPricePlaceholder": "أدخل السعر التجاري",
+    "submit": "تحديث الأسعار",
+    "updating": "جارٍ التحديث...",
+    "validation": {
+      "privatePriceRequired": "السعر الخاص مطلوب",
+      "businessPriceRequired": "السعر التجاري مطلوب",
+      "invalidPrice": "يرجى إدخال سعر صحيح",
+      "priceMinValue": "السعر يجب أن يكون أكبر من 0"
+    },
+    "success": "تم تحديث الأسعار بنجاح",
+    "error": "فشل في تحديث الأسعار"
+  },
+  "upload": {
+    "title": "رفع المحتوى",
+    "chooseType": "ماذا تريد أن ترفع؟",
+    "song": "رفع أغنية",
+    "album": "إنشاء ألبوم",
+    "addSongToAlbum": "إضافة أغنية للألبوم",
+    "addSongToAlbumTitle": "إضافة أغنية للألبوم",
+    "selectAlbum": "اختر الألبوم",
+    "selectSong": "اختر الأغنية",
+    "chooseSongFile": "اختر ملف الأغنية",
+    "noAlbumsAvailable": "لا توجد ألبومات متاحة. أنشئ ألبوم أولاً.",
+    "fileSelected": "تم اختيار الملف بنجاح",
+    "submit": "إنشاء الألبوم",
+    "uploading": "جارٍ الرفع...",
+    "addSongModal": {
+      "title": "إضافة أغنية إلى \"{{albumTitle}}\"",
+      "close": "✕",
+      "album": "الألبوم",
+      "audioFile": "ملف الصوت",
+      "audioFileRequired": "ملف الصوت *",
+      "songTitle": "عنوان الأغنية",
+      "songTitleRequired": "عنوان الأغنية *",
+      "genreDivision": "النوع/التخصص",
+      "genreDivisionRequired": "النوع/التخصص *",
+      "coverImage": "اختر صورة الغلاف (اختياري)",
+      "selectGenre": "اختر النوع",
+      "tapToSelectAudio": "اضغط لاختيار ملف صوتي",
+      "tapToChangeFile": "اضغط لتغيير الملف",
+      "supportedFormats": "المدعومة: MP3، WAV، OGG",
+      "coverImageSelected": "تم اختيار صورة الغلاف",
+      "chooseCoverImage": "اختر صورة الغلاف",
+      "addSongToAlbum": "إضافة أغنية للألبوم",
+      "fileSelected": "تم اختيار الملف",
+      "coverImageUploaded": "تم رفع صورة الغلاف بنجاح",
+      "selectionFailed": "فشل الاختيار",
+      "unableToSelectAudio": "تعذر اختيار ملف الصوت. يرجى المحاولة مرة أخرى.",
+      "unableToSelectCover": "تعذر اختيار صورة الغلاف. يرجى المحاولة مرة أخرى.",
+      "missingInformation": "معلومات مفقودة",
+      "selectAudioFile": "يرجى اختيار ملف صوتي",
+      "enterSongTitle": "يرجى إدخال عنوان الأغنية",
+      "selectGenreDivision": "يرجى اختيار النوع/التخصص",
+      "songAddedSuccessfully": "تم إضافة الأغنية بنجاح",
+      "songAddedToAlbum": "تم إضافة {{songTitle}} إلى الألبوم",
+      "uploadFailed": "فشل الرفع",
+      "failedToAddSong": "فشل في إضافة الأغنية للألبوم. يرجى المحاولة مرة أخرى.",
+      "uploadInProgress": "جاري الرفع",
+      "waitForUpload": "يرجى الانتظار حتى اكتمال الرفع",
+      "deleteAlbum": "حذف الألبوم",
+      "confirmDeleteAlbum": "هل أنت متأكد من حذف هذا الألبوم؟ لا يمكن التراجع عن هذا الإجراء.",
+      "cancel": "إلغاء",
+      "delete": "حذف"
+    },
+    "songUpload": {
+      "title": "ارفع أغانيك",
+      "subtitle": "Cloud.Wave يوفر لك تخزين غير محدود.",
+      "browseText": "اضغط لاختيار ملف صوتي",
+      "uploadButton": "ارفع الأغنية",
+      "acceptedTypes": "المدعومة: MP3، WAV، AAC، M4A، FLAC",
+      "termsText": "بالرفع، أنت توافق على شروط الخدمة وسياسة الخصوصية. Cloud.Wave مخصص للفنانين ودي جي والعلامات التجارية فقط. رفع محتوى الطرف الثالث سيؤدي إلى حظر فوري"
+    },
+    "albumUpload": {
+      "title": "إنشاء ألبوم جديد",
+      "albumTitle": "عنوان الألبوم",
+      "albumTitlePlaceholder": "أدخل عنوان الألبوم",
+      "albumCover": "غلاف الألبوم",
+      "noFileChosen": "لم يتم اختيار ملف",
+      "chooseFile": "اختر غلاف الألبوم"
+    },
+    "validation": {
+      "titleRequired": "عنوان الألبوم مطلوب",
+      "coverRequired": "غلاف الألبوم مطلوب",
+      "fileRequired": "يرجى اختيار ملف"
+    },
+    "alerts": {
+      "uploadInProgressTitle": "جاري الرفع",
+      "uploadInProgressMessage": "يرجى الانتظار حتى اكتمال الرفع"
+    }
+  },
+  "creatorRegister": {
+    "title": "تسجيل مبدع المحتوى المرئي",
+    "close": "إغلاق",
+    "form": {
+      "fullName": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "phoneNumber": "رقم الهاتف",
+      "whatsappNumber": "رقم الواتساب",
+      "division": "التخصص",
+      "socialLink": "رابط وسائل التواصل الاجتماعي",
+      "privatePrice": "السعر الخاص",
+      "businessPrice": "السعر التجاري",
+      "additionalDetails": "تفاصيل إضافية",
+      "profileImage": "صورة الملف الشخصي",
+      "idCard": "صورة الهوية",
+      "terms": "أوافق على الشروط والأحكام"
+    },
+    "placeholders": {
+      "fullName": "أدخل اسمك الكامل",
+      "email": "example@domain.com",
+      "phoneNumber": "1234567890",
+      "whatsappNumber": "1234567890",
+      "socialLink": "https://facebook.com/youraccount",
+      "privatePrice": "400",
+      "businessPrice": "400",
+      "additionalDetails": "أي معلومات إضافية...",
+      "selectGenre": "اختر التخصص"
+    },
+    "genres": {
+      "tiktokers": "مبدعو تيك توك",
+      "musician": "موسيقي",
+      "youtuber": "مبدع يوتيوب",
+      "contentCreator": "مبدع محتوى",
+      "athlete": "رياضي",
+      "publicFigure": "شخصية عامة"
+    },
+    "genreOptions": [
+      "مبدعو تيك توك",
+      "موسيقي",
+      "مبدع يوتيوب",
+      "مبدع محتوى",
+      "رياضي",
+      "شخصية عامة"
+    ],
+    "fileUpload": {
+      "chooseImage": "اختر {label}",
+      "tapToSelect": "اضغط لاختيار صورة",
+      "tapToChange": "اضغط لتغيير الصورة",
+      "imageSelected": "تم اختيار الصورة",
+      "uploadSuccess": "تم رفع {label} بنجاح",
+      "selectionFailed": "فشل الاختيار",
+      "unableToSelect": "تعذر اختيار {label}. يرجى المحاولة مرة أخرى."
+    },
+    "submit": "إرسال الآن",
+    "sending": "جارٍ الإرسال...",
+    "validation": {
+      "fullNameRequired": "الاسم الكامل مطلوب",
+      "emailRequired": "البريد الإلكتروني مطلوب",
+      "invalidEmail": "بريد إلكتروني غير صالح",
+      "phoneNumberRequired": "رقم الهاتف مطلوب",
+      "phoneCountryCodeRequired": "رمز الدولة مطلوب",
+      "whatsappNumberRequired": "رقم الواتساب مطلوب",
+      "whatsappCountryCodeRequired": "رمز دولة الواتساب مطلوب",
+      "divisionRequired": "التخصص مطلوب",
+      "socialLinkRequired": "رابط وسائل التواصل الاجتماعي مطلوب",
+      "invalidUrl": "أدخل رابط صالح",
+      "privatePriceRequired": "السعر الخاص مطلوب",
+      "businessPriceRequired": "السعر التجاري مطلوب",
+      "termsRequired": "يجب الموافقة على الشروط",
+      "profileImageRequired": "صورة الملف الشخصي مطلوبة",
+      "idCardRequired": "صورة الهوية مطلوبة"
+    },
+    "alerts": {
+      "successTitle": "تم إرسال طلب مبدع المحتوى المرئي بنجاح",
+      "errorTitle": "فشل في إرسال طلب مبدع المحتوى المرئي",
+      "errorMessage": "حدث خطأ ما"
+    }
+  },
+  "policy": {
+    "banner": {
+      "title": "سياسة الخصوصية",
+      "subtitle": "كيف نحمي ونستخدم بياناتك",
+      "icon": "shield-checkmark"
+    },
+    "lastUpdated": "آخر تحديث: 19/9/2025",
+    "owner": "المالك: كلاود ويف برودكشن",
+    "introduction": "مرحباً بك في كلاود ويف برودكشن، شركة متخصصة في الموسيقى والخدمات المهنية والإعلانات والوساطة والذكاء الاصطناعي والأزياء والمبيعات عبر منصات أخرى وخدمات وسائل التواصل الاجتماعي والبرمجة والإنتاج الفني والمرئي والعقود والشراكات وخدمات متنوعة أخرى. نحن نقدم حلولاً متكاملة تدعم المبدعين والفنانين وصانعي المحتوى مع ضمان حماية الحقوق الرقمية وتقديم فرص ترويجية متقدمة.",
+    "aboutServices": {
+      "title": "حول خدماتنا",
+      "content": "إنتاج وتوزيع الموسيقى رقمياً على أكثر من 200 منصة عالمية. منصة أغاني تسمح للفنانين بمشاركة أعمالهم مع الجمهور. تحيات الفنانين، حيث يمكن للعملاء طلب فيديوهات ترويجية أو تحيات من الفنانين. حجز الفنانين للفعاليات والإعلانات من خلال نظام مخصص داخل المنصة. إدارة وتنفيذ الحملات الإعلانية الرقمية. التوسط بين العلامات التجارية والفنانين لتسهيل التعاون. استخدام الذكاء الاصطناعي لتحليل البيانات وتقديم استراتيجيات تسويقية فعالة. إنتاج فيديوهات موسيقية وإعلانات بصرية على مستوى احترافي. تصميم وتطوير المواقع والتطبيقات المخصصة للمبدعين والشركات. إدارة العقود مع الفنانين والمبدعين لحماية حقوق جميع الأطراف. شراكات مدفوعة بين الأفراد والشركات لخلق فرص عمل رقمية جديدة. خدمة إدارة المنصة لحماية المحتوى خلال فترة الاشتراك. إمكانية تقديم طلب للحماية الكاملة للمحتوى بناءً على اتفاق مع الشركة."
+    },
+    "artistRegistration": {
+      "title": "تسجيل الفنانين",
+      "content": "التسجيل مفتوح لجميع الفنانين دون تصنيفات (مثل الفنان الصاعد أو المشهور). يجب تقديم بيانات شخصية دقيقة، بما في ذلك هوية صالحة للتحقق من الهوية. للشركة الحق في رفض أي طلب تسجيل لا يستوفي الشروط المطلوبة. يمنح الفنان كلاود ويف برودكشن حقوق البث الرقمي فقط للأغاني المرفوعة على المنصة، مع الاحتفاظ بجميع حقوق الملكية الفكرية."
+    },
+    "dataCollection": {
+      "title": "البيانات التي نجمعها",
+      "content": "المعلومات الشخصية: الاسم والبريد الإلكتروني ورقم الهاتف وبيانات الحساب. معلومات الدفع: عند الاشتراك في الخدمات المدفوعة (نحن لا نخزن بيانات البطاقة مباشرة). بيانات الاستخدام: مثل الصفحات التي تزورها ونوع الجهاز والموقع التقريبي. ملفات تعريف الارتباط: نحن لا نستخدمها حالياً."
+    },
+    "dataUsage": {
+      "title": "كيف نستخدم بياناتك",
+      "content": "لتقديم خدمات مثل نشر الموسيقى وإدارة المحتوى والترويج الرقمي. لتحسين تجربة المستخدم من خلال تحليل السلوك وتطوير المنصة والخدمات. الإعلان والتسويق من خلال عرض المحتوى عليك بناءً على اهتماماتك. الأمان وحماية الحقوق من خلال اكتشاف النشاط المشبوه ومنع الاحتيال."
+    },
+    "digitalRights": {
+      "title": "الحقوق الرقمية وحماية المحتوى",
+      "content": "جميع الأعمال الفنية والموسيقية المنشورة عبر منصتنا محمية بحقوق الملكية الفكرية. نستخدم تقنيات متقدمة لمنع القرصنة والانتهاكات، ونقدم حلول لحماية المحتوى الرقمي. يمكن للفنانين الاشتراك في إدارة المنصة أو طلب الشركة للحماية الكاملة للمحتوى."
+    },
+    "paidAds": {
+      "title": "الإعلانات المدفوعة والشراكات",
+      "content": "نعرض إعلانات مستهدفة لكننا لا نشارك بياناتك مع أطراف ثالثة دون موافقتك. الشراكة المدفوعة متاحة للشركات والأفراد المهتمين بالتعاون مع المبدعين والفنانين. جميع المعاملات المالية المتعلقة بالشراكات تتم من خلال عقود رسمية لضمان الشفافية والحقوق."
+    },
+    "userRights": {
+      "title": "حقوقك كمستخدم",
+      "content": "يمكنك طلب الوصول إلى بياناتك الشخصية. تصحيح أي معلومات غير دقيقة. طلب حذف بياناتك في بعض الحالات. إلغاء الاشتراك في النشرات الإخبارية والإعلانات المستهدفة. للتواصل معنا حول بياناتك، البريد الإلكتروني: support@cloudwavproduction.com"
+    },
+    "dataProtection": {
+      "title": "حماية البيانات والأمان",
+      "content": "نستخدم أحدث تقنيات الأمان لحماية بيانات المستخدمين من الاختراقات أو الانتهاكات. جميع معاملات الدفع تتم من خلال مقدمي خدمات آمنين، ونحن لا نخزن بيانات البطاقة. نحن لا نشارك بياناتك مع أي طرف ثالث دون إذنك، إلا في الحالات القانونية أو لحماية حقوقنا."
+    },
+    "policyChanges": {
+      "title": "تغييرات السياسة",
+      "content": "قد يتم تحديث هذه السياسة من حين لآخر، وسيتم إشعار المستخدمين بأي تغييرات كبيرة. الاستمرار في استخدام خدماتنا يعني أنك تقبل السياسة الجديدة بعد التحديثات."
+    },
+    "contact": {
+      "title": "تواصل معنا",
+      "content": "كلاود ويف برودكشن – جميع الحقوق محفوظة. البريد الإلكتروني للدعم: support@cloudwavproduction.com. التواصل العام: contact@cloudwavproduction.com. الموقع الرسمي: cloudwavproduction.com"
+    },
+    "footer": "شكراً لاختيارك كلاود ويف برودكشن. نحن هنا لدعم إبداعك وحماية عملك ومساعدتك على النجاح من خلال التكنولوجيا المتقدمة."
+  },
+  "terms": {
+    "banner": {
+      "title": "شروط الاستخدام",
+      "subtitle": "الشروط والأحكام لاستخدام منصتنا",
+      "icon": "document-text"
+    },
+    "lastUpdated": "آخر تحديث: (أدخل التاريخ هنا)",
+    "owner": "المالك: كلاود ويف برودكشن",
+    "introduction": "مرحباً بك في كلاود ويف برودكشن، شركة متخصصة في الخدمات المهنية بما في ذلك الموسيقى والإنتاج الفني والمرئي والإعلانات والوساطة والذكاء الاصطناعي والملابس والبيع على منصات أخرى وخدمات وسائل التواصل الاجتماعي والبرمجة والعقود والشراكات. منصتنا هي حل شامل لدعم المبدعين والفنانين وصانعي المحتوى، مع ضمان حماية الحقوق الرقمية وتقديم فرص ترويجية وتسويقية متقدمة. باستخدام الموقع وخدماته، فإنك توافق تماماً على هذه الشروط والأحكام. يرجى قراءتها بعناية قبل المتابعة.",
+    "generalRegistration": {
+      "title": "التسجيل العام (تسجيل المستخدم)",
+      "content": "التسجيل متاح لجميع المستخدمين الراغبين في تصفح الموقع والوصول إلى المحتوى العام دون الحاجة إلى التحقق من الهوية. يجب على المستخدم تقديم بيانات دقيقة وكاملة لضمان تجربة جودة على الموقع. تحتفظ كلاود ويف برودكشن بالحق في رفض أو تعليق حسابات المستخدمين إذا تم تقديم معلومات خاطئة أو غير متوافقة."
+    },
+    "artistRegistration": {
+      "title": "تسجيل الفنانين على المنصة",
+      "content": "تسجيل الفنانين متاح لجميع الفنانين عبر الموقع، ويتطلب معلومات شخصية دقيقة وكاملة، إلى جانب وثيقة هوية رسمية. تحتفظ كلاود ويف برودكشن بالحق في رفض أو تعليق أي تسجيل لا يستوفي الشروط المطلوبة. تسجيل الفنان على المنصة يمنح الحق في البث الرقمي للأعمال المرفوعة، بينما يبقى الفنان المالك القانوني لجميع محتواه. للفنان الحق في تعديل أو تحديث ملفه الشخصي والمحتوى الموسيقي في أي وقت."
+    },
+    "contracting": {
+      "title": "التعاقد مع الفنانين داخل الشركة",
+      "content": "تقدم الشركة خيار التعاقد مع الفنانين كشركاء رسميين لتقديم خدمات إنتاج وترويج استثنائية. المعلومات الشخصية الكاملة ووثيقة الهوية الرسمية مطلوبة للتعاقد. طلبات التعاقد يتم مراجعتها من قبل إدارة كلاود ويف برودكشن، ويتم تنفيذ العقود بناءً على اتفاقيات منفصلة تحدد حقوق ومسؤوليات كلا الطرفين."
+    },
+    "videoPlatform": {
+      "title": "تسجيل الفنانين على منصة الفيديو",
+      "content": "التسجيل على منصة الفيديو مخصص للفنانين الذين يقدمون خدمات مثل الفيديوهات الترويجية والتحيات المرئية الشخصية. يجب على الفنان تقديم بيانات شخصية دقيقة والتحقق الرسمي من الهوية. التسجيل على منصة الفيديو يمنح الفنان الحق في تلقي طلبات الفيديو من العملاء، مع تحديد الأسعار حسب تقديره. بعد تأكيد العميل ودفع الطلب، يحصل الفنان على 70% من المبلغ، بينما تحتفظ كلاود ويف برودكشن بـ 30%."
+    },
+    "dataCollection": {
+      "title": "البيانات التي نجمعها",
+      "content": "المعلومات الشخصية (مثل الاسم والبريد الإلكتروني ورقم الهاتف وبيانات الحساب). معلومات الدفع عند الاشتراك في الخدمات المدفوعة (بدون تخزين بيانات البطاقة مباشرة). بيانات الاستخدام مثل الصفحات المزارة ونوع الجهاز والموقع الجغرافي التقريبي. ملفات تعريف الارتباط لا تُستخدم حالياً. جميع البيانات يتم التعامل معها بسرية صارمة وفقاً لسياسة الخصوصية للشركة."
+    },
+    "dataUsage": {
+      "title": "كيف نستخدم البيانات",
+      "content": "تُستخدم البيانات لتقديم خدمات مثل نشر المحتوى والإدارة وتحليل سلوك المستخدم لتحسين تجربة الموقع. تُستخدم في الإعلان والتسويق لعرض محتوى مخصص بناءً على اهتمامات المستخدم. تُستخدم لضمان الأمان واكتشاف النشاط المشبوه لمنع الاحتيال."
+    },
+    "digitalRights": {
+      "title": "الحقوق الرقمية وحماية المحتوى",
+      "content": "جميع الحقوق الرقمية للمحتوى المرفوع تبقى ملكية الفنان؛ تسجيل الفنان يمنح كلاود ويف برودكشن فقط الحق في البث الرقمي للأعمال المرفوعة. تُستخدم تقنيات متقدمة لمنع القرصنة والانتهاكات، وخدمات حماية المحتوى الرقمي متاحة. يمكن للفنانين الاشتراك في خدمة إدارة المنصة أو طلب الحماية الكاملة بناءً على الاتفاقيات."
+    },
+    "advertising": {
+      "title": "سياسة الإعلانات والخدمات الإضافية",
+      "content": "خدمات الموقع تُقدم تحت النطاق الكامل لخدمات كلاود ويف برودكشن بدون إعلانات داخلية للمشتركين. يمكن للفنانين طلب خدمات تسويقية إضافية لترويج محتواهم عبر حملات إعلانية مدفوعة أو استراتيجيات ترويجية مخصصة. جميع اتفاقيات الإعلان والتسويق تُرسم من خلال عقود رسمية تضمن الشفافية وحماية الحقوق."
+    },
+    "payments": {
+      "title": "سياسة المدفوعات والاسترداد",
+      "content": "جميع المدفوعات المقدمة عبر الموقع نهائية وغير قابلة للاسترداد بعد قبول الشروط والأحكام المحددة للخدمة. كلاود ويف برودكشن غير مسؤولة عن الاستردادات بعد تأكيد الطلب، إلا في الحالات التالية: إذا كانت الخدمة المطلوبة غير متاحة أو لم يتم تسليمها بسبب خطأ تقني أو إداري. في الحالات الإنسانية الخاصة التي يتم تقييمها من قبل إدارة الشركة. المدفوعات تتم من خلال أنظمة آمنة بدون تخزين معلومات البطاقة."
+    },
+    "dataProtection": {
+      "title": "حماية البيانات والخصوصية",
+      "content": "كلاود ويف برودكشن ملتزمة بحماية جميع البيانات الشخصية وعدم مشاركتها مع أطراف ثالثة إلا بموافقة صريحة أو طلب قانوني. للفنان الحق في طلب الحذف الكامل لبياناته عند إلغاء الحساب أو الخدمة."
+    },
+    "accountCancellation": {
+      "title": "إلغاء الحساب أو الخدمة",
+      "content": "يمكن للفنان طلب إلغاء حسابه أو خدمته في أي وقت مع إشعار مسبق للشركة. كلاود ويف برودكشن غير ملزمة باستعادة الحساب أو الخدمة بعد الإلغاء وقد تحتفظ ببعض البيانات لأغراض قانونية أو إدارية."
+    },
+    "modification": {
+      "title": "تعديل الشروط والأحكام",
+      "content": "تحتفظ كلاود ويف برودكشن بالحق في تعديل هذه الشروط والأحكام في أي وقت دون إشعار مسبق. الاستمرار في استخدام الحساب أو الخدمة بعد أي تعديلات يشكل قبولاً كاملاً للشروط الجديدة."
+    },
+    "support": {
+      "title": "التواصل والدعم التقني",
+      "content": "يمكن للمستخدمين التواصل مع فريق الدعم لحل أي مشاكل متعلقة بالحساب أو الخدمة. الدعم متاح عبر البريد الإلكتروني أو نموذج التواصل على الموقع."
+    },
+    "security": {
+      "title": "ملاحظات أمان إضافية",
+      "content": "يجب على المستخدمين تقديم بيانات دقيقة لضمان جودة الخدمة. كلاود ويف برودكشن غير مسؤولة عن أي عقوبات تفرضها منصات البث بسبب الانتهاكات. إذا حدثت مشكلة تقنية، يجب على المستخدم التواصل مع الدعم فوراً."
+    },
+    "legalWarning": {
+      "title": "تحذير قانوني",
+      "content": "أي انتهاك لهذه الشروط قد يؤدي إلى تعليق أو إلغاء الحساب أو الخدمة دون إشعار. تحتفظ كلاود ويف برودكشن بالحق في اتخاذ إجراءات قانونية ضد المستخدمين المتورطين في أنشطة احتيالية أو غير قانونية."
+    },
+    "contact": {
+      "title": "تواصل معنا",
+      "content": "كلاود ويف برودكشن – جميع الحقوق محفوظة. البريد الإلكتروني للدعم: support@cloudwavproduction.com. التواصل العام: contact@cloudwavproduction.com. الموقع الرسمي: cloudwavproduction.com"
+    },
+    "footer": "شكراً لاختيارك كلاود ويف برودكشن. نحن هنا لدعم إبداعك وحماية عملك ومساعدتك على النجاح من خلال التكنولوجيا المتقدمة."
+  }
+}
