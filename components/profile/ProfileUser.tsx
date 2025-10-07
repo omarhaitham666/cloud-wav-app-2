@@ -63,6 +63,7 @@ const ProfileUser: React.FC = () => {
   ] = useUpdateProfileARTISTORCREATORUserMutation();
   const [logout] = useLogoutMutation();
   const { setUser, triggerAuthRefresh } = useAuth();
+  console.log(data);
 
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<any>(null);
@@ -116,7 +117,7 @@ const ProfileUser: React.FC = () => {
   const pickImage = useCallback(async () => {
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ['images'],
+        mediaTypes: ["images"],
         allowsEditing: true,
         aspect: [1, 1],
         quality: 0.8,
@@ -139,7 +140,7 @@ const ProfileUser: React.FC = () => {
         }
 
         // Validate file type
-        if (!mimeType.startsWith('image/')) {
+        if (!mimeType.startsWith("image/")) {
           Toast.show({
             type: "error",
             text1: "Invalid File Type",
@@ -153,7 +154,7 @@ const ProfileUser: React.FC = () => {
           mimeType,
           fileSize: asset.fileSize,
           uri: asset.uri,
-          hasBase64: !!asset.base64
+          hasBase64: !!asset.base64,
         });
 
         setProfileImage(asset.uri);
@@ -189,7 +190,8 @@ const ProfileUser: React.FC = () => {
         (userData?.role &&
           !userData.role.includes("artist") &&
           !userData.role.includes("videoCreator") &&
-          !userData.role.includes("videoCreator,artist")) ||
+          !userData.role.includes("videoCreator,artist") &&
+          !userData.role.includes("user,artist,videoCreator")) ||
         userData?.type === "user";
 
       const isUserOnlyWithNoIds =
@@ -241,8 +243,7 @@ const ProfileUser: React.FC = () => {
             const binaryFormData = new FormData();
             binaryFormData.append("name", formData.fullName.trim());
             binaryFormData.append("type", userData?.type || "artist");
-            
-            // Create binary file object for FormData
+
             const binaryFile = {
               uri: imageFile.uri,
               type: imageFile.type,
@@ -256,18 +257,21 @@ const ProfileUser: React.FC = () => {
               imageType: imageFile.type,
               imageName: imageFile.name,
               imageUri: imageFile.uri,
-              hasBase64: !!imageFile.base64
+              hasBase64: !!imageFile.base64,
             });
 
-            // Log FormData contents for debugging
-            console.log("FormData contents:");
             try {
-              if ('entries' in binaryFormData && typeof binaryFormData.entries === 'function') {
+              if (
+                "entries" in binaryFormData &&
+                typeof binaryFormData.entries === "function"
+              ) {
                 for (const [key, value] of (binaryFormData as any).entries()) {
-                  console.log(`${key}:`, typeof value === 'object' ? 'File object' : value);
+                  console.log(
+                    `${key}:`,
+                    typeof value === "object" ? "File object" : value
+                  );
                 }
               } else {
-                console.log("FormData.entries() not available in this environment");
                 console.log("FormData object:", binaryFormData);
               }
             } catch (e) {
@@ -278,7 +282,7 @@ const ProfileUser: React.FC = () => {
             try {
               const token = await getToken("access_token");
               console.log("Using fetch API for profile update");
-              
+
               const response = await fetch(
                 "https://api.cloudwavproduction.com/api/profile-update-request",
                 {
@@ -295,14 +299,16 @@ const ProfileUser: React.FC = () => {
                 console.log("Fetch API error:", {
                   status: response.status,
                   statusText: response.statusText,
-                  errorData
+                  errorData,
                 });
-                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                throw new Error(
+                  `HTTP ${response.status}: ${response.statusText}`
+                );
               }
 
               const result = await response.json();
               console.log("Profile update success with fetch:", result);
-              
+
               Toast.show({
                 type: "success",
                 text1:
@@ -311,12 +317,15 @@ const ProfileUser: React.FC = () => {
               });
             } catch (fetchError) {
               console.log("Fetch API failed, trying RTK Query:", fetchError);
-              
+
               // Fallback to RTK Query
               await updateProfileARTISTORCREATORUser(binaryFormData)
                 .unwrap()
                 .then((response) => {
-                  console.log("Profile update success with RTK Query:", response);
+                  console.log(
+                    "Profile update success with RTK Query:",
+                    response
+                  );
                   Toast.show({
                     type: "success",
                     text1:
@@ -330,17 +339,21 @@ const ProfileUser: React.FC = () => {
                     status: e.status,
                     data: e.data,
                     message: e.message,
-                    stack: e.stack
+                    stack: e.stack,
                   });
 
                   Toast.show({
                     type: "error",
                     text1: t("profile.user.updateFailed") || "Update Failed",
-                    text2: e.data?.message || e.data?.error || e.message || "Unknown error occurred",
+                    text2:
+                      e.data?.message ||
+                      e.data?.error ||
+                      e.message ||
+                      "Unknown error occurred",
                   });
                 });
             }
-            
+
             setValue("password", "");
             setValue("confirmPassword", "");
             setImageFile(null);
@@ -355,8 +368,7 @@ const ProfileUser: React.FC = () => {
             return;
           } catch (uploadError) {
             console.error("Binary upload error:", uploadError);
-            
-            // Fallback to text-only update
+
             const payload = {
               email: formData.email.trim(),
               new_name: formData.fullName.trim(),
@@ -407,7 +419,6 @@ const ProfileUser: React.FC = () => {
             return;
           }
         } else {
-          // For artists/creators without image, update text fields only
           const payload = {
             email: formData.email.trim(),
             new_name: formData.fullName.trim(),
@@ -553,6 +564,8 @@ const ProfileUser: React.FC = () => {
     const roleString = role || type || "";
 
     if (roleString.includes("artist") && roleString.includes("videoCreator")) {
+      return "Artist & Video Creator";
+    } else if (roleString.includes("user,artist,videoCreator")) {
       return "Artist & Video Creator";
     } else if (roleString.includes("artist")) {
       return "Artist";
@@ -831,38 +844,70 @@ const ProfileUser: React.FC = () => {
                   {t("profile.user.quickActions") || "Quick Actions"}
                 </Text>
                 <View className="flex-row justify-between gap-3">
-                  {data?.video_creator_id && data?.artist_id && (
-                    <TouchableOpacity
-                      onPress={() =>
-                        data?.video_creator_id &&
-                        router.push({
-                          pathname: "/(drawer)/artist/orders/[id]",
-                          params: { id: data.video_creator_id },
-                        })
-                      }
-                      className="flex-1"
-                      activeOpacity={0.8}
-                    >
-                      <LinearGradient
-                        colors={["#8B5CF6", "#7C3AED"]}
-                        className="p-4 items-center"
-                        style={{
-                          borderRadius: 10,
-                        }}
+                  {userData?.role === "user,artist,videoCreator" && (
+                    <>
+                      <TouchableOpacity
+                        onPress={() =>
+                          data?.video_creator_id &&
+                          router.push({
+                            pathname: "/(drawer)/artist/orders/[id]",
+                            params: { id: data.video_creator_id },
+                          })
+                        }
+                        className="flex-1"
+                        activeOpacity={0.8}
                       >
-                        <Ionicons name="videocam" size={24} color="white" />
-                        <Text
-                          className="text-white text-sm mt-2 text-center"
+                        <LinearGradient
+                          colors={["#8B5CF6", "#7C3AED"]}
+                          className="p-4 items-center"
                           style={{
-                            fontFamily: AppFonts.bold,
-                            textAlign: isRTL ? "center" : "center",
+                            borderRadius: 10,
                           }}
                         >
-                          {t("profile.user.videoCreatorProfile") ||
-                            "Video Creator Profile"}
-                        </Text>
-                      </LinearGradient>
-                    </TouchableOpacity>
+                          <Ionicons name="videocam" size={24} color="white" />
+                          <Text
+                            className="text-white text-sm mt-2 text-center"
+                            style={{
+                              fontFamily: AppFonts.bold,
+                              textAlign: isRTL ? "center" : "center",
+                            }}
+                          >
+                            {t("profile.user.videoCreatorProfile") ||
+                              "Video Creator Profile"}
+                          </Text>
+                        </LinearGradient>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        onPress={() =>
+                          data?.artist_id &&
+                          router.push({
+                            pathname: "/(drawer)/artist/[id]",
+                            params: { id: data.artist_id },
+                          })
+                        }
+                        className="flex-1"
+                        activeOpacity={0.8}
+                      >
+                        <LinearGradient
+                          colors={["#10B981", "#059669"]}
+                          className="p-4 items-center"
+                          style={{
+                            borderRadius: 10,
+                          }}
+                        >
+                          <FontAwesome5 name="music" size={24} color="white" />
+                          <Text
+                            className="text-white text-sm mt-2 text-center"
+                            style={{
+                              fontFamily: AppFonts.bold,
+                              textAlign: isRTL ? "center" : "center",
+                            }}
+                          >
+                            {t("profile.user.manageSongs") || "Manage Songs"}
+                          </Text>
+                        </LinearGradient>
+                      </TouchableOpacity>
+                    </>
                   )}
 
                   {(userData?.role === "videoCreator" ||
@@ -899,7 +944,6 @@ const ProfileUser: React.FC = () => {
                       </TouchableOpacity>
                     )}
 
-                  {/* Show manage songs button for artists (but not if they have both roles) */}
                   {(userData?.role === "artist" ||
                     userData?.role === "user,artist") &&
                     !data?.video_creator_id && (

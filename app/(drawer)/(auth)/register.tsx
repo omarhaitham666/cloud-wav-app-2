@@ -277,21 +277,14 @@ function RegisterScreen() {
                 style={logoAnimatedStyle}
                 className="items-center mb-8"
               >
-                <View
-                  className="bg-white rounded-3xl p-8 mb-6"
-                  style={{
-                    shadowColor: "#dc2626",
-                    shadowOffset: { width: 0, height: 12 },
-                    shadowOpacity: 0.2,
-                    shadowRadius: 20,
-                    elevation: 10,
-                  }}
-                >
-                  <Image
-                    source={require("../../../assets/images/register.jpg")}
-                    className="w-24 h-24"
-                    resizeMode="contain"
-                  />
+                <View className="relative items-center justify-center">
+                  <View className=" rounded-3xl mb-6">
+                    <Image
+                      source={require("../../../assets/images/register.jpg")}
+                      className="w-fill h-56"
+                      resizeMode="contain"
+                    />
+                  </View>
                 </View>
                 <Text
                   className="text-3xl font-bold text-red-600 mb-2"

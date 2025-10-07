@@ -347,8 +347,14 @@
       "faq": "الأسئلة الشائعة",
       "whyChooseUs": "لماذا تختارنا؟",
       "services": {
+        "verifyAccounts": {
+          "title": "التحقق من حسابات وسائل التواصل الاجتماعي",
+          "description": "نساعدك في إنشاء وإدارة فيسبوك وإنستغرام وتويتر ولينكد إن وتيك توك ويوتيوب والمزيد.",
+          "price": "$20",
+          "type": "verify social media accounts"
+        },
         "creatingPlatforms": {
-          "title": "إنشاء وتوثيق المنصات",
+          "title": "انشاء حسابات وسائل التواصل الاجتماعي",
           "description": "نساعدك في إنشاء وإدارة فيسبوك وإنستغرام وتويتر ولينكد إن وتيك توك ويوتيوب والمزيد.",
           "price": "$20",
           "type": "verify social media accounts"

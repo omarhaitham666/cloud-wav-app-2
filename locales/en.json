@@ -348,8 +348,14 @@
       "whyChooseUs": "Why Choose Us?",
       "services": {
         "creatingPlatforms": {
-          "title": "Creating & Documenting Platforms",
-          "description": "We help you create and manage Facebook, Instagram, Twitter, LinkedIn, TikTok, YouTube, and more.",
+          "title": "Creating and documenting platforms",
+          "description": "We help you create and manage social media platforms like Facebook, Instagram, Twitter, LinkedIn, and Pinterest, as well as social media apps like TikTok, YouTube, and Snapchat.",
+          "price": "$20",
+          "type": "Create social media accounts"
+        },
+        "verifyAccounts": {
+          "title": "Verify Social Media accounts",
+          "description": "We help you verify and manage Facebook, Instagram, Twitter, LinkedIn, TikTok, YouTube, and more.",
           "price": "$20",
           "type": "verify social media accounts"
         },

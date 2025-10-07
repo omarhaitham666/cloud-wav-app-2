@@ -539,7 +539,8 @@ const Search = () => {
       </View>
     </View>
   );
-  const creators = data?.data || data || [];
+
+  const creators = (data?.data || data || []) as videoCreator[];
 
   const flatListData = [
     { type: "header", id: "header" },
