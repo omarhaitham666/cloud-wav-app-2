@@ -1,4 +1,5 @@
 import CreatorCard from "@/components/cards/CreatorCard";
+import EmptyState from "@/components/EmptyState";
 import CreatorRegister from "@/components/modals/CreatorRegisterModal";
 import {
   useTopVideoCreatorsAllQuery,
@@ -234,7 +235,7 @@ const Creators = () => {
                     {t("creators.loading")}
                   </Text>
                 </View>
-              ) : (
+              ) : data && data.length > 0 ? (
                 <FlatList
                   data={data}
                   keyExtractor={(item) => item.id?.toString() ?? ""}
@@ -254,6 +255,12 @@ const Creators = () => {
                       bussiness_price={item.bussiness_price.toString()}
                     />
                   )}
+                />
+              ) : (
+                <EmptyState
+                  icon="videocam-outline"
+                  title="No creators found"
+                  subtitle="Check back later for new creators"
                 />
               )}
             </Animated.View>
@@ -280,7 +287,7 @@ const Creators = () => {
                     {t("creators.loading")}
                   </Text>
                 </View>
-              ) : (
+              ) : creatorsData && creatorsData.length > 0 ? (
                 <FlatList
                   data={creatorsData}
                   keyExtractor={(item) => item.id?.toString() ?? ""}
@@ -300,6 +307,12 @@ const Creators = () => {
                       bussiness_price={item.bussiness_price.toString()}
                     />
                   )}
+                />
+              ) : (
+                <EmptyState
+                  icon="videocam-outline"
+                  title="No creators found"
+                  subtitle="Check back later for new creators"
                 />
               )}
             </Animated.View>

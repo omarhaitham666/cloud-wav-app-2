@@ -483,11 +483,14 @@
     },
     "sections": {
       "trendingSongs": "الأغاني الرائجة"
-    }
+    },
+    "noSongsFound": "لا توجد أغاني",
+    "noSongsFoundSubtitle": "تحقق لاحقاً من الموسيقى الجديدة"
   },
   "common": {
     "error": "خطأ",
     "success": "نجح",
+    "loading": "جارٍ التحميل...",
     "fillRequiredFields": "يرجى ملء جميع الحقول المطلوبة",
     "somethingWentWrong": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
     "submitting": "جارٍ الإرسال...",
@@ -671,6 +674,12 @@
       "logoutError": "خطأ في تسجيل الخروج",
       "logoutErrorMessage": "حدث خطأ أثناء تسجيل الخروج",
       "updateSuccess": "تم التحديث بنجاح",
+      "selectProfileType": "اختر نوع الملف الشخصي",
+      "selectProfileTypeMessage": "اختر أي ملف شخصي تريد تحديثه. ستتمكن بعدها من اختيار صورة الملف الشخصي.",
+      "updateArtistProfile": "تحديث ملف الفنان الشخصي",
+      "updateArtistProfileDesc": "تحديث معلومات الفنان وصورة الملف الشخصي",
+      "updateVideoCreatorProfile": "تحديث ملف منشئ المحتوى الشخصي",
+      "updateVideoCreatorProfileDesc": "تحديث معلومات منشئ المحتوى وصورة الملف الشخصي",
       "updateSuccessMessage": "تم تحديث الملف الشخصي بنجاح",
       "updateFailedMessage": "حدث خطأ ما"
     },

@@ -1,4 +1,5 @@
 import CreatorCard from "@/components/cards/CreatorCard";
+import EmptyState from "@/components/EmptyState";
 import { useAuthRefresh } from "@/hooks/useAuthRefresh";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { useSearchCreatorQuery } from "@/store/api/global/search";
@@ -542,15 +543,31 @@ const Search = () => {
 
   const creators = (data?.data || data || []) as videoCreator[];
 
+  // Group creators in pairs for grid layout
+  const groupedCreators =
+    creators && creators.length > 0
+      ? creators.reduce(
+          (acc: videoCreator[][], creator: videoCreator, index: number) => {
+            const groupIndex = Math.floor(index / 2);
+            if (!acc[groupIndex]) {
+              acc[groupIndex] = [];
+            }
+            acc[groupIndex].push(creator);
+            return acc;
+          },
+          []
+        )
+      : [];
+
   const flatListData = [
     { type: "header", id: "header" },
     ...(creators && creators.length > 0
       ? [
           { type: "results-header", id: "results-header" },
-          ...creators.map((item: videoCreator, index: number) => ({
+          ...groupedCreators.map((group: videoCreator[], index: number) => ({
             type: "creator",
-            id: item.id?.toString() ?? index.toString(),
-            data: item,
+            id: `creator-group-${index}`,
+            data: group,
           })),
         ]
       : searchQuery.length > 0 ||
@@ -589,17 +606,30 @@ const Search = () => {
             style={{
               paddingHorizontal: spacing.padding.medium,
               marginBottom: spacing.margin.medium,
-              minHeight: 120,
             }}
           >
-            <View style={{ width: screenWidth - spacing.padding.medium * 2 }}>
-              <CreatorCard
-                id={item.data.id?.toString() ?? ""}
-                image={`https://api.cloudwavproduction.com/storage/${item.data.profile_image}`}
-                name={item.data.name || "Unknown Creator"}
-                price={`$${item.data.private_price || 0}`}
-                bussiness_price={`${item.data.bussiness_price || 0}`}
-              />
+            <View
+              style={{
+                flexDirection: "row",
+                flexWrap: "wrap",
+                justifyContent: "space-between",
+                gap: spacing.margin.small,
+              }}
+            >
+              {item.data.map((creator: videoCreator, index: number) => (
+                <View
+                  key={creator.id?.toString() ?? index.toString()}
+                  style={{ width: "48%" }}
+                >
+                  <CreatorCard
+                    id={creator.id?.toString() ?? ""}
+                    image={`https://api.cloudwavproduction.com/storage/${creator.profile_image}`}
+                    name={creator.name || "Unknown Creator"}
+                    price={`$${creator.private_price || 0}`}
+                    bussiness_price={`${creator.bussiness_price || 0}`}
+                  />
+                </View>
+              ))}
             </View>
           </View>
         );
@@ -635,7 +665,7 @@ const Search = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{
           flexGrow: 1,
-          paddingBottom: safeArea.bottom + spacing.padding.medium,
+          // paddingBottom: safeArea.bottom + spacing.padding.medium,
         }}
         refreshControl={refreshControl as any}
         keyboardShouldPersistTaps="handled"
@@ -648,6 +678,16 @@ const Search = () => {
           offset: 120 * index,
           index,
         })}
+        ListEmptyComponent={
+          !isLoading && creators.length === 0 ? (
+            <EmptyState
+              icon="search-outline"
+              title="No creators found"
+              subtitle="Try searching with different keywords"
+              isRTL={isRTL}
+            />
+          ) : null
+        }
       />
     </View>
   );

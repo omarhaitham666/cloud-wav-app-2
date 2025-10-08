@@ -1,6 +1,7 @@
 import BannerMusic from "@/components/BannerMusic";
 import AlbumCard from "@/components/cards/AlbumCard";
 import ArtistCard from "@/components/cards/ArtistCard";
+import EmptyState from "@/components/EmptyState";
 import { SongCard } from "@/components/cards/SongCard";
 import SectionHeader from "@/components/SectionHeader";
 import { useAuthRefresh } from "@/hooks/useAuthRefresh";
@@ -348,11 +349,11 @@ const Music = () => {
                 )}
               />
             ) : (
-              <View className="flex items-center mx-auto justify-center py-10 w-full">
-                <Text className="text-gray-500 text-base">
-                  No artists found
-                </Text>
-              </View>
+              <EmptyState
+                icon="person-outline"
+                title="No artists found"
+                subtitle="Check back later for new artists"
+              />
             )}
           </View>
 
@@ -383,9 +384,11 @@ const Music = () => {
                 )}
               />
             ) : (
-              <View className="flex items-center mx-auto justify-center py-10 w-full">
-                <Text className="text-gray-500 text-base">No albums found</Text>
-              </View>
+              <EmptyState
+                icon="albums-outline"
+                title="No albums found"
+                subtitle="Check back later for new albums"
+              />
             )}
           </View>
 

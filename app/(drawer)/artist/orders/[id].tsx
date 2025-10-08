@@ -4,19 +4,20 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
-    ActivityIndicator,
-    FlatList,
-    Image,
-    StatusBar,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  FlatList,
+  Image,
+  StatusBar,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 import CreatorOrderModal from "@/components/modals/CreatorOrderModal";
+import EmptyState from "@/components/EmptyState";
 import {
-    useGetVedioCreatersQuery,
-    useGetVediosQuery,
+  useGetVedioCreatersQuery,
+  useGetVediosQuery,
 } from "@/store/api/global/videoCreator";
 import { useGetUserQuery } from "@/store/api/user/user";
 
@@ -30,7 +31,8 @@ const ArtistProfile = () => {
   const { data: user } = useGetUserQuery();
 
   // Check if the current user is trying to order from themselves
-  const isOwnProfile = user?.video_creator_id && user.video_creator_id === Number(id);
+  const isOwnProfile =
+    user?.video_creator_id && user.video_creator_id === Number(id);
 
   if (isFetching) {
     return (
@@ -99,6 +101,15 @@ const ArtistProfile = () => {
         ListHeaderComponent={() => (
           <Text className="text-xl font-bold text-gray-800 mb-4">Videos</Text>
         )}
+        ListEmptyComponent={
+          !vedios?.videos || vedios.videos.length === 0 ? (
+            <EmptyState
+              icon="videocam-outline"
+              title="No videos found"
+              subtitle="No videos have been uploaded yet"
+            />
+          ) : null
+        }
         renderItem={({ item }) => (
           <View className="bg-white rounded-2xl shadow-md mb-5 overflow-hidden">
             <Video

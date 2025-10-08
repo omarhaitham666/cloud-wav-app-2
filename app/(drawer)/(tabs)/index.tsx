@@ -1,4 +1,5 @@
 import CustomHeader from "@/components/CustomHeader";
+import EmptyState from "@/components/EmptyState";
 import ServicesSection from "@/components/ServicesSection";
 import { SongCard } from "@/components/cards/SongCard";
 import { useAuthRefresh } from "@/hooks/useAuthRefresh";
@@ -169,7 +170,7 @@ const HomePage = () => {
               <View className="flex-1 justify-center items-center my-8">
                 <ActivityIndicator size="large" color="#0000ff" />
               </View>
-            ) : (
+            ) : data && data.length > 0 ? (
               <FlatList
                 data={data}
                 keyExtractor={(item) => item.id.toString()}
@@ -190,6 +191,14 @@ const HomePage = () => {
                     />
                   </View>
                 )}
+              />
+            ) : (
+              <EmptyState
+                icon="musical-notes-outline"
+                titleKey="home.noSongsFound"
+                subtitleKey="home.noSongsFoundSubtitle"
+                isRTL={isRTL}
+                spacing={spacing}
               />
             )}
           </View>

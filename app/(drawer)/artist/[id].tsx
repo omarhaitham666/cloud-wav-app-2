@@ -1,4 +1,5 @@
 import AlbumCard from "@/components/cards/AlbumCard";
+import EmptyState from "@/components/EmptyState";
 import { SongCard } from "@/components/cards/SongCard";
 import UploadModal from "@/components/modals/UploadModal";
 import { Albums } from "@/store/api/global/albums";
@@ -84,6 +85,16 @@ const ArtistProfile = () => {
           tintColor="#f9a826"
           colors={["#f9a826"]}
         />
+      }
+      ListEmptyComponent={
+        !isRefreshing &&
+        (!artistData?.songs || artistData.songs.length === 0) ? (
+          <EmptyState
+            icon="musical-notes-outline"
+            title="No songs found"
+            subtitle="This artist hasn't uploaded any songs yet"
+          />
+        ) : null
       }
       ListHeaderComponent={
         <>

@@ -1,8 +1,11 @@
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useAuth } from "@/store/auth-context";
+import { useAuthInit } from "@/hooks/useAuthInit";
 import { useRouter } from "expo-router";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  ActivityIndicator,
   Dimensions,
   FlatList,
   NativeScrollEvent,
@@ -110,8 +113,31 @@ export default function WelcomeScreen() {
   const router = useRouter();
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === "ar";
+  const { user } = useAuth();
+  const { isLoading } = useAuthInit();
 
   const progress = useSharedValue(0);
+
+  useEffect(() => {
+    if (!isLoading && user) {
+      router.replace("/(drawer)/(tabs)");
+    }
+  }, [user, isLoading, router]);
+
+  if (isLoading) {
+    return (
+      <View className="flex-1 bg-red-600 justify-center items-center">
+        <ActivityIndicator size="large" color="white" />
+        <Text className="text-white text-lg mt-4 font-noto-arabic">
+          {t("common.loading") || "Loading..."}
+        </Text>
+      </View>
+    );
+  }
+
+  if (user) {
+    return null;
+  }
 
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const index = Math.round(event.nativeEvent.contentOffset.x / width);
