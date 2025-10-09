@@ -5,25 +5,26 @@ import { Picker } from "@react-native-picker/picker";
 import { Checkbox } from "expo-checkbox";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
-    Controller,
-    FieldError,
-    FieldErrorsImpl,
-    Merge,
-    useForm,
+  Controller,
+  FieldError,
+  FieldErrorsImpl,
+  Merge,
+  useForm,
 } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import {
-    ActivityIndicator,
-    Image,
-    Modal,
-    SafeAreaView,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Image,
+  Modal,
+  SafeAreaView,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  BackHandler,
 } from "react-native";
 import CountryPicker from "react-native-country-picker-modal";
 import Toast from "react-native-toast-message";
@@ -300,6 +301,24 @@ export default function CreatorRegister({ visible, onClose }: Props) {
   const isRTL = i18n.language === "ar";
   const [isLoading, setIsLoading] = useState(false);
 
+  // Handle back button press
+  useEffect(() => {
+    const backAction = () => {
+      if (visible) {
+        onClose();
+        return true; // Prevent default back action
+      }
+      return false;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [visible, onClose]);
+
   const [phoneCountry, setPhoneCountry] = useState({
     cca2: "EG",
     callingCode: "20",
@@ -434,8 +453,16 @@ export default function CreatorRegister({ visible, onClose }: Props) {
       transparent
       statusBarTranslucent
     >
-      <View className="flex-1 bg-black/40 justify-center items-center px-4">
-        <View className="bg-white rounded-2xl w-full max-h-[85%]">
+      <TouchableOpacity
+        className="flex-1 bg-black/40 justify-center items-center px-4"
+        activeOpacity={1}
+        onPress={onClose}
+      >
+        <TouchableOpacity
+          className="bg-white rounded-2xl w-full max-h-[85%]"
+          activeOpacity={1}
+          onPress={(e) => e.stopPropagation()}
+        >
           <View
             className="flex-row justify-between items-center px-4 py-3 border-b border-gray-200"
             style={{ flexDirection: isRTL ? "row-reverse" : "row" }}
@@ -750,8 +777,8 @@ export default function CreatorRegister({ visible, onClose }: Props) {
               </TouchableOpacity>
             </ScrollView>
           </SafeAreaView>
-        </View>
-      </View>
+        </TouchableOpacity>
+      </TouchableOpacity>
     </Modal>
   );
 }

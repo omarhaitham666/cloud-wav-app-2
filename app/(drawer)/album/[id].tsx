@@ -1,3 +1,4 @@
+import EmptyState from "@/components/EmptyState";
 import { SongCard } from "@/components/cards/SongCard";
 import AddSongToAlbumModal from "@/components/modals/AddSongToAlbumModal";
 import {
@@ -119,6 +120,16 @@ export default function AlbumDetails() {
             tintColor="#374151"
             colors={["#374151"]}
           />
+        }
+        ListEmptyComponent={
+          !isRefreshing &&
+          (!data?.album.songs || data.album.songs.length === 0) ? (
+            <EmptyState
+              icon="musical-notes-outline"
+              title="No songs in this album"
+              subtitle="This album doesn't contain any songs yet"
+            />
+          ) : null
         }
         ListHeaderComponent={
           <View className="items-center w-full mb-7 px-6 pt-12 pb-8 bg-white">

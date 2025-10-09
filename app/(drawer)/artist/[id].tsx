@@ -1,4 +1,5 @@
 import AlbumCard from "@/components/cards/AlbumCard";
+import EmptyState from "@/components/EmptyState";
 import { SongCard } from "@/components/cards/SongCard";
 import UploadModal from "@/components/modals/UploadModal";
 import { Albums } from "@/store/api/global/albums";
@@ -85,6 +86,16 @@ const ArtistProfile = () => {
           colors={["#f9a826"]}
         />
       }
+      ListEmptyComponent={
+        !isRefreshing &&
+        (!artistData?.songs || artistData.songs.length === 0) ? (
+          <EmptyState
+            icon="musical-notes-outline"
+            title="No songs found"
+            subtitle="This artist hasn't uploaded any songs yet"
+          />
+        ) : null
+      }
       ListHeaderComponent={
         <>
           <LinearGradient
@@ -100,9 +111,6 @@ const ArtistProfile = () => {
               >
                 <Ionicons name="arrow-back" size={22} color="#fff" />
               </TouchableOpacity>
-              <TouchableOpacity className="w-10 h-10 rounded-full bg-white/20 justify-center items-center">
-                <Ionicons name="ellipsis-horizontal" size={22} color="#fff" />
-              </TouchableOpacity>
             </View>
 
             <View className="items-center mb-6">
@@ -116,7 +124,6 @@ const ArtistProfile = () => {
                   <Ionicons name="checkmark" size={18} color="#fff" />
                 </View>
               </View>
-
               <Text className="text-2xl font-bold text-white mb-1 text-center">
                 {artistData?.name}
               </Text>

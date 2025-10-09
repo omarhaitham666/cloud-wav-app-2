@@ -348,8 +348,14 @@
       "whyChooseUs": "Why Choose Us?",
       "services": {
         "creatingPlatforms": {
-          "title": "Creating & Documenting Platforms",
-          "description": "We help you create and manage Facebook, Instagram, Twitter, LinkedIn, TikTok, YouTube, and more.",
+          "title": "Creating and documenting platforms",
+          "description": "We help you create and manage social media platforms like Facebook, Instagram, Twitter, LinkedIn, and Pinterest, as well as social media apps like TikTok, YouTube, and Snapchat.",
+          "price": "$20",
+          "type": "Create social media accounts"
+        },
+        "verifyAccounts": {
+          "title": "Verify Social Media accounts",
+          "description": "We help you verify and manage Facebook, Instagram, Twitter, LinkedIn, TikTok, YouTube, and more.",
           "price": "$20",
           "type": "verify social media accounts"
         },
@@ -477,11 +483,14 @@
     },
     "sections": {
       "trendingSongs": "Trending Songs"
-    }
+    },
+    "noSongsFound": "No songs found",
+    "noSongsFoundSubtitle": "Check back later for new music"
   },
   "common": {
     "error": "Error",
     "success": "Success",
+    "loading": "Loading...",
     "fillRequiredFields": "Please fill in all required fields",
     "somethingWentWrong": "Something went wrong. Please try again.",
     "submitting": "Submitting...",
@@ -665,6 +674,12 @@
       "logoutError": "Logout Error",
       "logoutErrorMessage": "There was an error during logout",
       "updateSuccess": "Update Success",
+      "selectProfileType": "Select Profile Type",
+      "selectProfileTypeMessage": "Choose which profile you want to update. You'll then be able to select a profile image.",
+      "updateArtistProfile": "Update Artist Profile",
+      "updateArtistProfileDesc": "Update your artist information and profile image",
+      "updateVideoCreatorProfile": "Update Video Creator Profile",
+      "updateVideoCreatorProfileDesc": "Update your video creator information and profile image",
       "updateSuccessMessage": "Your profile has been updated successfully",
       "updateFailedMessage": "Something went wrong"
     },

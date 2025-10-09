@@ -24,7 +24,7 @@ import {
   useSlideIn,
 } from "@/utils/animations";
 import { AppFonts } from "@/utils/fonts";
-import { Lightbulb, Megaphone, ShieldCheck } from "lucide-react-native";
+import { Lightbulb, Megaphone, ShieldCheck, User2 } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import Animated from "react-native-reanimated";
 import Toast from "react-native-toast-message";
@@ -91,6 +91,15 @@ const SocialMedia = () => {
         "services.socialMedia.services.creatingPlatforms.description"
       ),
       price: t("services.socialMedia.services.creatingPlatforms.price"),
+      icon: <User2 size={26} color="#6D28D9" />,
+      type: "account_creation",
+    },
+    {
+      title: t("services.socialMedia.services.verifyAccounts.title"),
+      description: t(
+        "services.socialMedia.services.verifyAccounts.description"
+      ),
+      price: t("services.socialMedia.services.verifyAccounts.price"),
       icon: <Lightbulb size={26} color="#6D28D9" />,
       type: "verify social media accounts",
     },

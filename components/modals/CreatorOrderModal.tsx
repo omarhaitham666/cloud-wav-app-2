@@ -3,22 +3,23 @@ import { getToken } from "@/utils/secureStore";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Checkbox from "expo-checkbox";
 import { router } from "expo-router";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import {
-    ActivityIndicator,
-    Modal,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Modal,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  BackHandler,
 } from "react-native";
 
 import CountryPicker, {
-    Country,
-    CountryCode,
+  Country,
+  CountryCode,
 } from "react-native-country-picker-modal";
 import Toast from "react-native-toast-message";
 import { z } from "zod";
@@ -112,6 +113,23 @@ export default function CreatorOrderModal({
 
   const priceType = watch("priceType");
 
+  useEffect(() => {
+    const backAction = () => {
+      if (visible) {
+        onClose();
+        return true;
+      }
+      return false;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [visible, onClose]);
+
   return (
     <View className="p-4">
       <Modal
@@ -120,8 +138,16 @@ export default function CreatorOrderModal({
         transparent
         statusBarTranslucent
       >
-        <View className="flex-1 bg-black/40 justify-center items-center px-4">
-          <View className="bg-white rounded-2xl w-full max-h-[85%] p-5">
+        <TouchableOpacity
+          className="flex-1 bg-black/40 justify-center items-center px-4"
+          activeOpacity={1}
+          onPress={onClose}
+        >
+          <TouchableOpacity
+            className="bg-white rounded-2xl w-full max-h-[85%] p-5"
+            activeOpacity={1}
+            onPress={(e) => e.stopPropagation()}
+          >
             <ScrollView showsVerticalScrollIndicator={false}>
               <Text className="text-lg font-bold mb-4">Select Price Type</Text>
               <View className="flex-row mb-4">
@@ -300,8 +326,8 @@ export default function CreatorOrderModal({
                 <Text className="text-center text-gray-500">Close</Text>
               </TouchableOpacity>
             </ScrollView>
-          </View>
-        </View>
+          </TouchableOpacity>
+        </TouchableOpacity>
       </Modal>
     </View>
   );

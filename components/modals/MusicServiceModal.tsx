@@ -13,6 +13,7 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  BackHandler,
 } from "react-native";
 
 import { useTranslation } from "react-i18next";
@@ -29,17 +30,41 @@ type FormValues = {
 };
 
 const servicesOptions = [
-  { key: "services.musicDistribution.modal.options.voiceRecording", value: "voice recording" },
-  { key: "services.musicDistribution.modal.options.songWriting", value: "songwriting" },
-  { key: "services.musicDistribution.modal.options.musicProduction", value: "music production" },
-  { key: "services.musicDistribution.modal.options.videoFilming", value: "music video" },
-  { key: "services.musicDistribution.modal.options.creatingFullSong", value: "song creation" },
-  { key: "services.musicDistribution.modal.options.creatingSongWithClip", value: "song clip" },
+  {
+    key: "services.musicDistribution.modal.options.voiceRecording",
+    value: "voice recording",
+  },
+  {
+    key: "services.musicDistribution.modal.options.songWriting",
+    value: "songwriting",
+  },
+  {
+    key: "services.musicDistribution.modal.options.musicProduction",
+    value: "music production",
+  },
+  {
+    key: "services.musicDistribution.modal.options.videoFilming",
+    value: "music video",
+  },
+  {
+    key: "services.musicDistribution.modal.options.creatingFullSong",
+    value: "song creation",
+  },
+  {
+    key: "services.musicDistribution.modal.options.creatingSongWithClip",
+    value: "song clip",
+  },
 ];
 
 const singOptions = [
-  { key: "services.musicDistribution.modal.singOptions.singMyself", value: "I Will Sing It Myself" },
-  { key: "services.musicDistribution.modal.singOptions.needSpecific", value: "I Will Need A Specific" },
+  {
+    key: "services.musicDistribution.modal.singOptions.singMyself",
+    value: "I Will Sing It Myself",
+  },
+  {
+    key: "services.musicDistribution.modal.singOptions.needSpecific",
+    value: "I Will Need A Specific",
+  },
 ];
 
 type Props = {
@@ -49,7 +74,14 @@ type Props = {
 
 export default function MusicServiceModal({ visible, onClose }: Props) {
   const { t } = useTranslation();
-  const { control, handleSubmit, watch, setValue, reset, formState: { errors, isValid } } = useForm<FormValues>({
+  const {
+    control,
+    handleSubmit,
+    watch,
+    setValue,
+    reset,
+    formState: { errors, isValid },
+  } = useForm<FormValues>({
     defaultValues: {
       name: "",
       email: "",
@@ -103,12 +135,14 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
     }
 
     // Convert selected options to actual values (exact match with backend)
-    const selectedServiceValues = data.options.map(optionKey => {
-      const option = servicesOptions.find(opt => opt.key === optionKey);
+    const selectedServiceValues = data.options.map((optionKey) => {
+      const option = servicesOptions.find((opt) => opt.key === optionKey);
       return option ? option.value : optionKey;
     });
-    
-    const selectedSingValue = singOptions.find(opt => opt.key === data.singOption)?.value || data.singOption;
+
+    const selectedSingValue =
+      singOptions.find((opt) => opt.key === data.singOption)?.value ||
+      data.singOption;
 
     // Prepare the request data
     const requestData = {
@@ -124,7 +158,7 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
     };
 
     try {
-      await Services(requestData).unwrap();      
+      await Services(requestData).unwrap();
       Toast.show({
         type: "success",
         text1: t("services.musicDistribution.modal.alerts.successTitle"),
@@ -134,13 +168,14 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
       onClose();
     } catch (error: any) {
       console.error("Request failed:", error);
-      
+
       Toast.show({
         type: "error",
         text1: t("services.musicDistribution.modal.alerts.errorTitle"),
-        text2: error?.data?.message || 
-               error?.message || 
-               t("services.musicDistribution.modal.alerts.errorMessage"),
+        text2:
+          error?.data?.message ||
+          error?.message ||
+          t("services.musicDistribution.modal.alerts.errorMessage"),
       });
     }
   };
@@ -152,6 +187,25 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
     setValue("options", newOptions);
   };
 
+  // Handle back button press
+  useEffect(() => {
+    const backAction = () => {
+      if (visible) {
+        resetForm();
+        onClose();
+        return true; // Prevent default back action
+      }
+      return false;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [visible, onClose]);
+
   return (
     <Modal
       visible={visible}
@@ -159,14 +213,25 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
       transparent
       statusBarTranslucent
     >
-      <View className="flex-1 bg-black/50 justify-end">
-        <View className="bg-white rounded-t-3xl max-h-[90%] min-h-[70%]">
+      <TouchableOpacity
+        className="flex-1 bg-black/50 justify-end"
+        activeOpacity={1}
+        onPress={() => {
+          resetForm();
+          onClose();
+        }}
+      >
+        <TouchableOpacity
+          className="bg-white rounded-t-3xl max-h-[90%] min-h-[70%]"
+          activeOpacity={1}
+          onPress={(e) => e.stopPropagation()}
+        >
           {/* Header */}
           <View className="flex-row justify-between items-center px-6 py-4 border-b border-gray-100">
             <Text className="text-xl font-bold text-gray-800">
               {t("services.musicDistribution.modal.title")}
             </Text>
-            <TouchableOpacity 
+            <TouchableOpacity
               onPress={() => {
                 resetForm(); // Clear form when closing modal
                 onClose();
@@ -188,7 +253,6 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
           >
             {/* Personal Information Section */}
             <View className="mb-6">
-              
               <Controller
                 control={control}
                 name="name"
@@ -199,16 +263,22 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
                       {t("services.musicDistribution.modal.form.name")} *
                     </Text>
                     <TextInput
-                      placeholder={t("services.musicDistribution.modal.form.name")}
+                      placeholder={t(
+                        "services.musicDistribution.modal.form.name"
+                      )}
                       className={`border rounded-xl px-4 py-3 text-gray-800 ${
-                        errors.name ? "border-red-300 bg-red-50" : "border-gray-200 bg-gray-50"
+                        errors.name
+                          ? "border-red-300 bg-red-50"
+                          : "border-gray-200 bg-gray-50"
                       }`}
                       value={value}
                       onChangeText={onChange}
                     />
                     {errors.name && (
                       <Text className="text-red-500 text-xs mt-1">
-                        {t("services.musicDistribution.modal.form.nameRequired")}
+                        {t(
+                          "services.musicDistribution.modal.form.nameRequired"
+                        )}
                       </Text>
                     )}
                   </View>
@@ -218,12 +288,12 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
               <Controller
                 control={control}
                 name="email"
-                rules={{ 
-                  required: true, 
+                rules={{
+                  required: true,
                   pattern: {
                     value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: "Invalid email format"
-                  }
+                    message: "Invalid email format",
+                  },
                 }}
                 render={({ field: { onChange, value } }) => (
                   <View className="mb-4">
@@ -231,9 +301,13 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
                       {t("services.musicDistribution.modal.form.email")} *
                     </Text>
                     <TextInput
-                      placeholder={t("services.musicDistribution.modal.form.email")}
+                      placeholder={t(
+                        "services.musicDistribution.modal.form.email"
+                      )}
                       className={`border rounded-xl px-4 py-3 text-gray-800 ${
-                        errors.email ? "border-red-300 bg-red-50" : "border-gray-200 bg-gray-50"
+                        errors.email
+                          ? "border-red-300 bg-red-50"
+                          : "border-gray-200 bg-gray-50"
                       }`}
                       keyboardType="email-address"
                       value={value}
@@ -241,10 +315,13 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
                     />
                     {errors.email && (
                       <Text className="text-red-500 text-xs mt-1">
-                        {errors.email.type === "required" 
-                          ? t("services.musicDistribution.modal.form.emailRequired")
-                          : t("services.musicDistribution.modal.form.emailInvalid")
-                        }
+                        {errors.email.type === "required"
+                          ? t(
+                              "services.musicDistribution.modal.form.emailRequired"
+                            )
+                          : t(
+                              "services.musicDistribution.modal.form.emailInvalid"
+                            )}
                       </Text>
                     )}
                   </View>
@@ -261,9 +338,13 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
                       {t("services.musicDistribution.modal.form.phone")} *
                     </Text>
                     <TextInput
-                      placeholder={t("services.musicDistribution.modal.form.phone")}
+                      placeholder={t(
+                        "services.musicDistribution.modal.form.phone"
+                      )}
                       className={`border rounded-xl px-4 py-3 text-gray-800 ${
-                        errors.phone ? "border-red-300 bg-red-50" : "border-gray-200 bg-gray-50"
+                        errors.phone
+                          ? "border-red-300 bg-red-50"
+                          : "border-gray-200 bg-gray-50"
                       }`}
                       keyboardType="phone-pad"
                       value={value}
@@ -271,7 +352,9 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
                     />
                     {errors.phone && (
                       <Text className="text-red-500 text-xs mt-1">
-                        {t("services.musicDistribution.modal.form.phoneRequired")}
+                        {t(
+                          "services.musicDistribution.modal.form.phoneRequired"
+                        )}
                       </Text>
                     )}
                   </View>
@@ -284,7 +367,9 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
                 render={({ field: { onChange, value } }) => (
                   <View className="mb-4">
                     <Text className="text-sm font-medium text-gray-700 mb-2">
-                      {t("services.musicDistribution.modal.form.whatsappNumber")}
+                      {t(
+                        "services.musicDistribution.modal.form.whatsappNumber"
+                      )}
                     </Text>
                     <TextInput
                       placeholder={t(
@@ -347,9 +432,13 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
                         <Text className="text-white text-xs font-bold">✓</Text>
                       )}
                     </View>
-                    <Text className={`flex-1 text-gray-800 ${
-                      options.includes(opt.key) ? "font-medium" : "font-normal"
-                    }`}>
+                    <Text
+                      className={`flex-1 text-gray-800 ${
+                        options.includes(opt.key)
+                          ? "font-medium"
+                          : "font-normal"
+                      }`}
+                    >
                       {t(opt.key)}
                     </Text>
                   </TouchableOpacity>
@@ -386,9 +475,11 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
                             <View className="w-2 h-2 bg-white rounded-full" />
                           )}
                         </View>
-                        <Text className={`flex-1 text-gray-800 ${
-                          value === opt.key ? "font-medium" : "font-normal"
-                        }`}>
+                        <Text
+                          className={`flex-1 text-gray-800 ${
+                            value === opt.key ? "font-medium" : "font-normal"
+                          }`}
+                        >
                           {t(opt.key)}
                         </Text>
                       </TouchableOpacity>
@@ -401,11 +492,11 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
             {/* Submit Button */}
             <TouchableOpacity
               className={`p-4 rounded-xl mt-4 mb-4 ${
-                isLoading 
-                  ? "bg-blue-400" 
-                  : !isValid 
-                    ? "bg-gray-400" 
-                    : "bg-blue-600"
+                isLoading
+                  ? "bg-blue-400"
+                  : !isValid
+                  ? "bg-gray-400"
+                  : "bg-blue-600"
               }`}
               onPress={handleSubmit(onSubmit)}
               disabled={isLoading || !isValid}
@@ -426,8 +517,8 @@ export default function MusicServiceModal({ visible, onClose }: Props) {
               </View>
             </TouchableOpacity>
           </ScrollView>
-        </View>
-      </View>
+        </TouchableOpacity>
+      </TouchableOpacity>
     </Modal>
   );
 }
