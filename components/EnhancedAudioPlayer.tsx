@@ -1,4 +1,5 @@
 import { AppFonts } from "@/utils/fonts";
+import { resetAudioMode, checkAudioFocusAvailability } from "@/utils/audioSetup";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import Slider from "@react-native-community/slider";
@@ -66,52 +67,22 @@ const EnhancedAudioPlayer: React.FC<EnhancedAudioPlayerProps> = ({
   const positionUpdateTimeoutRef = useRef<number | null>(null);
   const statusRef = useRef<any>(null);
   const retryTimeoutRef = useRef<number | null>(null);
+  const audioFocusSubscriptionRef = useRef<any>(null);
 
   const onPlaybackStatusUpdate = useCallback((status: any) => {
     statusRef.current = status;
   }, []);
 
-  const resetAudioMode = useCallback(async () => {
+  const resetAudioModeLocal = useCallback(async () => {
     try {
-      // Request permissions first
-      await Audio.requestPermissionsAsync();
-
-      // Set audio mode for background playback
-      await Audio.setAudioModeAsync({
-        allowsRecordingIOS: false,
-        staysActiveInBackground: true,
-        playsInSilentModeIOS: true,
-        shouldDuckAndroid: true,
-        playThroughEarpieceAndroid: false,
-      });
-
-      // Wait for audio system to stabilize
-      await new Promise((resolve) => setTimeout(resolve, 200));
+      await resetAudioMode();
     } catch (err) {
       console.error("Error resetting audio mode:", err);
     }
   }, []);
 
-  const checkAudioFocusAvailability = useCallback(async () => {
-    try {
-      // Try to set audio mode to test if audio focus is available
-      await Audio.setAudioModeAsync({
-        allowsRecordingIOS: false,
-        staysActiveInBackground: true,
-        playsInSilentModeIOS: true,
-        shouldDuckAndroid: true,
-        playThroughEarpieceAndroid: false,
-      });
-      return true;
-    } catch (err: any) {
-      if (
-        err.message?.includes("AudioFocusNotAcquiredException") ||
-        err.message?.includes("Audio focus could not be acquired")
-      ) {
-        return false;
-      }
-      return true;
-    }
+  const checkAudioFocusAvailabilityLocal = useCallback(async () => {
+    return await checkAudioFocusAvailability();
   }, []);
 
   // Notification management functions
@@ -263,6 +234,8 @@ const EnhancedAudioPlayer: React.FC<EnhancedAudioPlayerProps> = ({
         retryTimeoutRef.current = null;
       }
 
+      // Audio focus subscription cleanup not needed in this version
+
       if (soundRef.current) {
         await soundRef.current.unloadAsync();
         soundRef.current = null;
@@ -372,15 +345,24 @@ const EnhancedAudioPlayer: React.FC<EnhancedAudioPlayerProps> = ({
   useEffect(() => {
     const initAudio = async () => {
       try {
-        await resetAudioMode();
+        await resetAudioModeLocal();
         await setupNotificationCategories();
+        
+        // Note: Audio focus listener is not available in this expo-av version
+        // The audio mode configuration above should handle most focus cases
+        console.log('Audio focus handling configured via audio mode settings');
       } catch (err) {
         console.error("Error setting audio mode:", err);
       }
     };
 
     initAudio();
-  }, [resetAudioMode, setupNotificationCategories]);
+    
+    // Cleanup function
+    return () => {
+      // Cleanup handled in unloadAudio function
+    };
+  }, [resetAudioModeLocal, setupNotificationCategories, isPlaying, sound]);
 
   useEffect(() => {
     if (songUrl) {
@@ -402,7 +384,7 @@ const EnhancedAudioPlayer: React.FC<EnhancedAudioPlayerProps> = ({
   useEffect(() => {
     if (error && error.includes("phone call or video meeting")) {
       const interval = setInterval(async () => {
-        const focusAvailable = await checkAudioFocusAvailability();
+        const focusAvailable = await checkAudioFocusAvailabilityLocal();
         if (focusAvailable && !isPlaying) {
           // Audio focus is available again, clear the error and show success toast
           setError(null);
@@ -422,7 +404,7 @@ const EnhancedAudioPlayer: React.FC<EnhancedAudioPlayerProps> = ({
 
       return () => clearInterval(interval);
     }
-  }, [error, isPlaying, checkAudioFocusAvailability, t]);
+  }, [error, isPlaying, checkAudioFocusAvailabilityLocal, t]);
 
   useEffect(() => {
     if (isPlaying && !isSliding && sound) {
@@ -468,7 +450,7 @@ const EnhancedAudioPlayer: React.FC<EnhancedAudioPlayerProps> = ({
         await sound.pauseAsync();
       } else {
         // Check audio focus availability before attempting to play
-        const focusAvailable = await checkAudioFocusAvailability();
+        const focusAvailable = await checkAudioFocusAvailabilityLocal();
 
         if (!focusAvailable) {
           const userFriendlyMessage =
@@ -490,14 +472,8 @@ const EnhancedAudioPlayer: React.FC<EnhancedAudioPlayerProps> = ({
         }
 
         try {
-          // Set audio mode with better focus handling
-          await Audio.setAudioModeAsync({
-            allowsRecordingIOS: false,
-            staysActiveInBackground: true,
-            playsInSilentModeIOS: true,
-            shouldDuckAndroid: true,
-            playThroughEarpieceAndroid: false,
-          });
+          // Reset audio mode with better focus handling
+          await resetAudioModeLocal();
 
           // Small delay to ensure audio mode is set
           await new Promise((resolve) => setTimeout(resolve, 100));
@@ -543,7 +519,7 @@ const EnhancedAudioPlayer: React.FC<EnhancedAudioPlayerProps> = ({
       setError(errorMessage);
       onError?.(errorMessage);
     }
-  }, [sound, isPlaying, checkAudioFocusAvailability, t, onError]);
+  }, [sound, isPlaying, checkAudioFocusAvailabilityLocal, t, onError]);
 
   // Handle notification responses
   useEffect(() => {
@@ -655,7 +631,7 @@ const EnhancedAudioPlayer: React.FC<EnhancedAudioPlayerProps> = ({
               setError(null);
               setIsLoading(true);
               try {
-                const focusAvailable = await checkAudioFocusAvailability();
+                const focusAvailable = await checkAudioFocusAvailabilityLocal();
 
                 if (!focusAvailable) {
                   const userFriendlyMessage =
@@ -675,7 +651,7 @@ const EnhancedAudioPlayer: React.FC<EnhancedAudioPlayerProps> = ({
                   return;
                 }
 
-                await resetAudioMode();
+                await resetAudioModeLocal();
                 await loadAudio();
               } catch (err) {
                 console.error("Manual retry failed:", err);
