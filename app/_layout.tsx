@@ -1,7 +1,9 @@
 import SplashScreen from "@/components/SplashScreen";
 import { useAppFonts } from "@/utils/fonts";
+import { initializeAudioMode } from "@/utils/audioSetup";
 import { Ionicons } from "@expo/vector-icons";
 import { Stack } from "expo-router";
+import { useEffect } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import "react-native-reanimated";
 import Toast from "react-native-toast-message";
@@ -28,6 +30,19 @@ function AppContent() {
 
 function RootLayout() {
   const fontsLoaded = useAppFonts();
+
+  // Initialize audio mode early in the app lifecycle
+  useEffect(() => {
+    const initAudio = async () => {
+      try {
+        await initializeAudioMode();
+      } catch (error) {
+        console.error('Failed to initialize audio mode:', error);
+      }
+    };
+
+    initAudio();
+  }, []);
 
   if (!fontsLoaded) {
     return <SplashScreen />;

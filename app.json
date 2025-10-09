@@ -51,6 +51,14 @@
       "expo-secure-store",
       "expo-font",
       [
+        "expo-av",
+        {
+          "backgroundAudio": {
+            "enabled": true
+          }
+        }
+      ],
+      [
         "expo-notifications",
         {
           "icon": "./assets/images/icon.png",
