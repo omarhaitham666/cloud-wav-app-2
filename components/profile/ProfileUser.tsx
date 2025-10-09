@@ -4,6 +4,8 @@ import {
   useUpdateProfileARTISTORCREATORUserMutation,
   useUpdateUserMutation,
 } from "@/store/api/user/user";
+import { useGetArtistQuery } from "@/store/api/global/artists";
+import { useGetVedioCreatersQuery } from "@/store/api/global/videoCreator";
 import { useAuth } from "@/store/auth-context";
 import { invalidateAllQueries } from "@/store/utils";
 import { AppFonts } from "@/utils/fonts";
@@ -51,6 +53,8 @@ type UserData = {
   video_creator_id?: number | null;
   bussiness_price?: string | null;
   private_price?: string | null;
+  artist_profile_image?: string | null;
+  video_creator_profile_image?: string | null;
 };
 
 const ProfileUser: React.FC = () => {
@@ -65,6 +69,24 @@ const ProfileUser: React.FC = () => {
   const [logout] = useLogoutMutation();
   const { setUser, triggerAuthRefresh } = useAuth();
   console.log(data);
+
+  // Fetch artist profile data if user has artist_id
+  const artistId = (data as any)?.artist_id;
+  const { data: artistData } = useGetArtistQuery(
+    artistId ? String(artistId) : "",
+    {
+      skip: !artistId,
+    }
+  );
+
+  // Fetch video creator profile data if user has video_creator_id
+  const videoCreatorId = (data as any)?.video_creator_id;
+  const { data: videoCreatorData } = useGetVedioCreatersQuery(
+    videoCreatorId ? String(videoCreatorId) : "",
+    {
+      skip: !videoCreatorId,
+    }
+  );
 
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<any>(null);
@@ -93,14 +115,43 @@ const ProfileUser: React.FC = () => {
 
   const password = watch("password");
 
+  // Helper function to get the best available profile image
+  const getBestProfileImage = useCallback(() => {
+    const userData = data as UserData;
+
+    // Priority order: main profile_image > artist profile_image > video creator profile_image
+    if (userData?.profile_image && typeof userData.profile_image === "string") {
+      return userData.profile_image;
+    }
+
+    if (
+      artistData?.profile_image &&
+      typeof artistData.profile_image === "string"
+    ) {
+      return artistData.profile_image;
+    }
+
+    if (
+      videoCreatorData?.profile_image &&
+      typeof videoCreatorData.profile_image === "string"
+    ) {
+      return videoCreatorData.profile_image;
+    }
+
+    return null;
+  }, [data, artistData, videoCreatorData]);
+
   useEffect(() => {
     if (data) {
       const userData = data as UserData;
       setValue("fullName", userData.name || "");
       setValue("email", userData.email || "");
-      setProfileImage(userData.profile_image || null);
+
+      // Set the best available profile image
+      const bestImage = getBestProfileImage();
+      setProfileImage(bestImage);
     }
-  }, [data, setValue]);
+  }, [data, artistData, videoCreatorData, setValue, getBestProfileImage]);
 
   useEffect(() => {
     requestPermissions();
@@ -248,7 +299,6 @@ const ProfileUser: React.FC = () => {
         setValue("password", "");
         setValue("confirmPassword", "");
         setImageFile(null);
-        setProfileImage(null);
         setSelectedProfileType(null);
         reset({
           fullName: formData.fullName,
@@ -381,7 +431,6 @@ const ProfileUser: React.FC = () => {
             setValue("password", "");
             setValue("confirmPassword", "");
             setImageFile(null);
-            setProfileImage(null);
             setSelectedProfileType(null);
             reset({
               fullName: formData.fullName,
@@ -425,7 +474,6 @@ const ProfileUser: React.FC = () => {
             setValue("password", "");
             setValue("confirmPassword", "");
             setImageFile(null);
-            setProfileImage(null);
             setSelectedProfileType(null);
             reset({
               fullName: formData.fullName,
@@ -479,7 +527,6 @@ const ProfileUser: React.FC = () => {
           setValue("password", "");
           setValue("confirmPassword", "");
           setImageFile(null);
-          setProfileImage(null);
           setSelectedProfileType(null);
           reset({
             fullName: formData.fullName,
@@ -517,16 +564,18 @@ const ProfileUser: React.FC = () => {
         password: "",
         confirmPassword: "",
       });
-      setProfileImage(userData.profile_image || null);
+
+      // Reset to the best available profile image
+      const bestImage = getBestProfileImage();
+      setProfileImage(bestImage);
       setImageFile(null);
       setSelectedProfileType(null);
     }
-  }, [data, reset]);
+  }, [data, reset, getBestProfileImage]);
 
   const handleProfileTypeSelection = (type: "artist" | "videoCreator") => {
     setSelectedProfileType(type);
     setShowProfileTypeModal(false);
-    // Use requestAnimationFrame to ensure modal is fully closed before opening image picker
     requestAnimationFrame(() => {
       setTimeout(() => {
         openImagePicker();
@@ -921,7 +970,8 @@ const ProfileUser: React.FC = () => {
                         onPress={() => {
                           setSelectedProfileType(null);
                           setImageFile(null);
-                          setProfileImage(userData.profile_image || null);
+                          const bestImage = getBestProfileImage();
+                          setProfileImage(bestImage);
                         }}
                         className="ml-auto"
                       >

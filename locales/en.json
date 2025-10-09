@@ -1034,6 +1034,16 @@
     },
     "footer": "Thank you for choosing CloudWav Production. We are here to support your creativity, protect your work, and help you succeed through advanced technology."
   },
+  "artistProfile": {
+    "videos": "Videos",
+    "noVideosFound": "No videos found",
+    "noVideosSubtitle": "This creator hasn't uploaded any videos yet",
+    "orderNow": "Order Now →",
+    "thisIsYourProfile": "This is your own profile",
+    "loadingVideo": "Loading video...",
+    "failedToLoadVideo": "Failed to load video",
+    "retry": "Retry"
+  },
   "terms": {
     "banner": {
       "title": "Terms of Use",
