@@ -111,9 +111,6 @@ const ArtistProfile = () => {
               >
                 <Ionicons name="arrow-back" size={22} color="#fff" />
               </TouchableOpacity>
-              <TouchableOpacity className="w-10 h-10 rounded-full bg-white/20 justify-center items-center">
-                <Ionicons name="ellipsis-horizontal" size={22} color="#fff" />
-              </TouchableOpacity>
             </View>
 
             <View className="items-center mb-6">
@@ -127,7 +124,6 @@ const ArtistProfile = () => {
                   <Ionicons name="checkmark" size={18} color="#fff" />
                 </View>
               </View>
-
               <Text className="text-2xl font-bold text-white mb-1 text-center">
                 {artistData?.name}
               </Text>

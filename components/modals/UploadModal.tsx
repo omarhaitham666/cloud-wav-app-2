@@ -1,7 +1,7 @@
 import { AppFonts } from "@/utils/fonts";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
@@ -9,6 +9,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  BackHandler,
 } from "react-native";
 import Toast from "react-native-toast-message";
 import AlbumUploadForm from "../AlbumUploadForm";
@@ -32,6 +33,24 @@ const UploadModal: React.FC<Props> = ({
   const isRTL = i18n.language === "ar";
   const [uploadType, setUploadType] = useState<UploadType>("choose");
   const [isUploading, setIsUploading] = useState(false);
+
+  // Handle back button press
+  useEffect(() => {
+    const backAction = () => {
+      if (visible) {
+        handleClose();
+        return true; // Prevent default back action
+      }
+      return false;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [visible, handleClose]);
 
   const handleClose = () => {
     if (isUploading) {
@@ -180,61 +199,70 @@ const UploadModal: React.FC<Props> = ({
       transparent
       statusBarTranslucent
     >
-      <View className="flex-1 bg-black/90">
-        <LinearGradient
-          colors={["#1A1A2E", "#16213E", "#0F3460"]}
-          className="flex-1"
+      <TouchableOpacity
+        className="flex-1 bg-black/90"
+        activeOpacity={1}
+        onPress={handleClose}
+      >
+        <TouchableOpacity
+          activeOpacity={1}
+          onPress={(e) => e.stopPropagation()}
         >
-          <View className="pt-12 pb-4 px-6">
-            <View
-              className="flex-row justify-between items-center"
-              style={{ flexDirection: isRTL ? "row-reverse" : "row" }}
-            >
+          <LinearGradient
+            colors={["#1A1A2E", "#16213E", "#0F3460"]}
+            className="flex-1"
+          >
+            <View className="pt-12 pb-4 px-6">
               <View
-                className={
-                  isRTL
-                    ? "flex-row-reverse items-center"
-                    : "flex-row items-center"
-                }
+                className="flex-row justify-between items-center"
+                style={{ flexDirection: isRTL ? "row-reverse" : "row" }}
               >
-                {uploadType !== "choose" && (
-                  <TouchableOpacity
-                    onPress={() => setUploadType("choose")}
-                    className={isRTL ? "ml-2" : "mr-2"}
-                  >
-                    <Ionicons name="arrow-back" size={24} color="white" />
-                  </TouchableOpacity>
-                )}
-                <View className="flex-row items-center">
-                  <Text
-                    className="text-white text-xl"
-                    style={{
-                      fontFamily: AppFonts.bold,
-                      textAlign: isRTL ? "right" : "left",
-                    }}
-                  >
-                    {uploadType === "song"
-                      ? "Upload Song"
-                      : uploadType === "album"
-                      ? "Create Album"
-                      : t("upload.title") || "Upload Content"}
-                  </Text>
-                  {isUploading && (
-                    <View className="ml-2">
-                      <ActivityIndicator size="small" color="#fff" />
-                    </View>
+                <View
+                  className={
+                    isRTL
+                      ? "flex-row-reverse items-center"
+                      : "flex-row items-center"
+                  }
+                >
+                  {uploadType !== "choose" && (
+                    <TouchableOpacity
+                      onPress={() => setUploadType("choose")}
+                      className={isRTL ? "ml-2" : "mr-2"}
+                    >
+                      <Ionicons name="arrow-back" size={24} color="white" />
+                    </TouchableOpacity>
                   )}
+                  <View className="flex-row items-center">
+                    <Text
+                      className="text-white text-xl"
+                      style={{
+                        fontFamily: AppFonts.bold,
+                        textAlign: isRTL ? "right" : "left",
+                      }}
+                    >
+                      {uploadType === "song"
+                        ? "Upload Song"
+                        : uploadType === "album"
+                        ? "Create Album"
+                        : t("upload.title") || "Upload Content"}
+                    </Text>
+                    {isUploading && (
+                      <View className="ml-2">
+                        <ActivityIndicator size="small" color="#fff" />
+                      </View>
+                    )}
+                  </View>
                 </View>
+                <TouchableOpacity onPress={handleClose} className="p-2">
+                  <Ionicons name="close" size={24} color="white" />
+                </TouchableOpacity>
               </View>
-              <TouchableOpacity onPress={handleClose} className="p-2">
-                <Ionicons name="close" size={24} color="white" />
-              </TouchableOpacity>
             </View>
-          </View>
 
-          <View className="flex-1 px-6 pb-6">{renderContent()}</View>
-        </LinearGradient>
-      </View>
+            <View className="flex-1 px-6 pb-6">{renderContent()}</View>
+          </LinearGradient>
+        </TouchableOpacity>
+      </TouchableOpacity>
     </Modal>
   );
 };

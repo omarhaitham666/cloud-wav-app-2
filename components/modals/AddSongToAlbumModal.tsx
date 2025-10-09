@@ -4,18 +4,19 @@ import { Ionicons } from "@expo/vector-icons";
 import { Picker } from "@react-native-picker/picker";
 import * as DocumentPicker from "expo-document-picker";
 import * as ImagePicker from "expo-image-picker";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import {
-    ActivityIndicator,
-    Alert,
-    Image,
-    Modal,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  Image,
+  Modal,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  BackHandler,
 } from "react-native";
 import Toast from "react-native-toast-message";
 
@@ -57,6 +58,24 @@ function AddSongToAlbumModal({
   const [songTitle, setSongTitle] = useState<string>("");
   const [division, setDivision] = useState<string>("");
   const [isAddingSong, setIsAddingSong] = useState<boolean>(false);
+
+  // Handle back button press
+  useEffect(() => {
+    const backAction = () => {
+      if (visible) {
+        onClose();
+        return true; // Prevent default back action
+      }
+      return false;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [visible, onClose]);
 
   const pickAudioFile = async () => {
     try {
@@ -343,8 +362,16 @@ function AddSongToAlbumModal({
       transparent
       statusBarTranslucent
     >
-      <View className="flex-1 bg-black/40 justify-center items-center px-4">
-        <View className="bg-white rounded-2xl w-full h-[90%] overflow-y-auto">
+      <TouchableOpacity
+        className="flex-1 bg-black/40 justify-center items-center px-4"
+        activeOpacity={1}
+        onPress={onClose}
+      >
+        <TouchableOpacity
+          className="bg-white rounded-2xl w-full h-[90%] overflow-y-auto"
+          activeOpacity={1}
+          onPress={(e) => e.stopPropagation()}
+        >
           <View
             className="flex-row justify-between items-center px-4 py-3 border-b border-gray-200"
             style={{ flexDirection: isRTL ? "row-reverse" : "row" }}
@@ -674,8 +701,8 @@ function AddSongToAlbumModal({
               </TouchableOpacity>
             </View>
           </ScrollView>
-        </View>
-      </View>
+        </TouchableOpacity>
+      </TouchableOpacity>
     </Modal>
   );
 }

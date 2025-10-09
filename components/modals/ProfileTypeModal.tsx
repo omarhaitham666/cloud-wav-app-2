@@ -1,5 +1,12 @@
-import React from "react";
-import { Modal, View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import React, { useEffect } from "react";
+import {
+  Modal,
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  BackHandler,
+} from "react-native";
 import { Ionicons, FontAwesome5 } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { AppFonts } from "@/utils/fonts";
@@ -21,6 +28,24 @@ const ProfileTypeModal: React.FC<ProfileTypeModalProps> = ({
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === "ar";
 
+  // Handle back button press
+  useEffect(() => {
+    const backAction = () => {
+      if (visible) {
+        onClose();
+        return true; // Prevent default back action
+      }
+      return false;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [visible, onClose]);
+
   return (
     <Modal
       visible={visible}
@@ -28,8 +53,16 @@ const ProfileTypeModal: React.FC<ProfileTypeModalProps> = ({
       animationType="fade"
       onRequestClose={onClose}
     >
-      <View style={styles.overlay}>
-        <View style={styles.modalContainer}>
+      <TouchableOpacity
+        style={styles.overlay}
+        activeOpacity={1}
+        onPress={onClose}
+      >
+        <TouchableOpacity
+          style={styles.modalContainer}
+          activeOpacity={1}
+          onPress={(e) => e.stopPropagation()}
+        >
           <LinearGradient
             colors={["#1A1A2E", "#16213E", "#0F3460"]}
             style={styles.modalContent}
@@ -96,8 +129,8 @@ const ProfileTypeModal: React.FC<ProfileTypeModalProps> = ({
               </TouchableOpacity>
             </View>
           </LinearGradient>
-        </View>
-      </View>
+        </TouchableOpacity>
+      </TouchableOpacity>
     </Modal>
   );
 };

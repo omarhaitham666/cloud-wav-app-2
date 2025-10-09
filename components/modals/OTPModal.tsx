@@ -2,16 +2,17 @@ import { useVerifyCodeMutation } from "@/store/api/user/user";
 import { useAuth } from "@/store/auth-context";
 import { invalidateAllQueries } from "@/store/utils";
 import { AppFonts } from "@/utils/fonts";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import {
-    ActivityIndicator,
-    Alert,
-    Modal,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  Modal,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  BackHandler,
 } from "react-native";
 import Toast from "react-native-toast-message";
 
@@ -33,6 +34,24 @@ export default function OTPModal({
   const [verifyCode, { isLoading }] = useVerifyCodeMutation();
   const { triggerAuthRefresh } = useAuth();
   const isArabic = i18n.language === "ar";
+
+  // Handle back button press
+  useEffect(() => {
+    const backAction = () => {
+      if (visible) {
+        onVerified(); // Close modal
+        return true; // Prevent default back action
+      }
+      return false;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [visible, onVerified]);
 
   const handleVerifyOTP = async () => {
     if (!otp || otp.length < 6) {
@@ -68,9 +87,15 @@ export default function OTPModal({
       animationType="slide"
       statusBarTranslucent
     >
-      <View className="flex-1 justify-center items-center bg-black/50">
-        <View
+      <TouchableOpacity
+        className="flex-1 justify-center items-center bg-black/50"
+        activeOpacity={1}
+        onPress={() => onVerified()}
+      >
+        <TouchableOpacity
           className="bg-white p-6 rounded-2xl w-80"
+          activeOpacity={1}
+          onPress={(e) => e.stopPropagation()}
           style={{
             alignItems: isArabic ? "flex-end" : "flex-start",
           }}
@@ -125,8 +150,8 @@ export default function OTPModal({
               </Text>
             )}
           </TouchableOpacity>
-        </View>
-      </View>
+        </TouchableOpacity>
+      </TouchableOpacity>
     </Modal>
   );
 }

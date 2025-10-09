@@ -2,7 +2,7 @@ import { AppFonts } from "@/utils/fonts";
 import { getToken } from "@/utils/secureStore";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { router } from "expo-router";
-import React from "react";
+import React, { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import {
@@ -13,6 +13,7 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  BackHandler,
 } from "react-native";
 import Toast from "react-native-toast-message";
 import { z } from "zod";
@@ -78,7 +79,7 @@ export default function ServiceRequestModal({
         ...data,
         serviceType: serviceType || "",
       };
-      
+
       await onSubmitForm(formDataWithServiceType);
       reset();
       onClose(); // Close the modal after successful submission
@@ -89,26 +90,29 @@ export default function ServiceRequestModal({
       });
     } catch (error: any) {
       console.error("Form submission error:", error);
-      
+
       // Extract specific validation errors
-      let errorMessage = t("services.platformManagement.modal.alerts.errorMessage");
-      
+      let errorMessage = t(
+        "services.platformManagement.modal.alerts.errorMessage"
+      );
+
       if (error?.data?.errors) {
         const errors = error.data.errors;
         const errorMessages = [];
-        
+
         if (errors.name) errorMessages.push(`Name: ${errors.name[0]}`);
         if (errors.email) errorMessages.push(`Email: ${errors.email[0]}`);
         if (errors.phone) errorMessages.push(`Phone: ${errors.phone[0]}`);
-        if (errors.whatsapp_number) errorMessages.push(`WhatsApp: ${errors.whatsapp_number[0]}`);
-        
+        if (errors.whatsapp_number)
+          errorMessages.push(`WhatsApp: ${errors.whatsapp_number[0]}`);
+
         if (errorMessages.length > 0) {
-          errorMessage = errorMessages.join('\n');
+          errorMessage = errorMessages.join("\n");
         }
       } else if (error?.data?.message) {
         errorMessage = error.data.message;
       }
-      
+
       Toast.show({
         type: "error",
         text1: t("services.platformManagement.modal.alerts.errorTitle"),
@@ -169,6 +173,25 @@ export default function ServiceRequestModal({
       multiline: true,
     },
   ];
+
+  // Handle back button press
+  useEffect(() => {
+    const backAction = () => {
+      if (visible) {
+        onClose();
+        return true; // Prevent default back action
+      }
+      return false;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [visible, onClose]);
+
   return (
     <Modal
       visible={visible}
@@ -176,8 +199,16 @@ export default function ServiceRequestModal({
       transparent
       statusBarTranslucent
     >
-      <View className="flex-1 bg-black/40 justify-center items-center px-4">
-        <View className="bg-white rounded-2xl w-full max-h-[80%]">
+      <TouchableOpacity
+        className="flex-1 bg-black/40 justify-center items-center px-4"
+        activeOpacity={1}
+        onPress={onClose}
+      >
+        <TouchableOpacity
+          className="bg-white rounded-2xl w-full max-h-[80%]"
+          activeOpacity={1}
+          onPress={(e) => e.stopPropagation()}
+        >
           <View
             className="flex-row justify-between items-center px-4 py-3 border-b border-gray-200"
             style={{ flexDirection: isRTL ? "row-reverse" : "row" }}
@@ -219,7 +250,9 @@ export default function ServiceRequestModal({
                       multiline={field.multiline || false}
                       editable={!isLoading}
                       className={`border rounded-xl px-4 py-3 text-gray-800 ${
-                        isLoading ? "bg-gray-100 border-gray-200" : "border-gray-200 bg-gray-50"
+                        isLoading
+                          ? "bg-gray-100 border-gray-200"
+                          : "border-gray-200 bg-gray-50"
                       }`}
                       placeholderTextColor="#9CA3AF"
                       textAlignVertical={field.multiline ? "top" : "center"}
@@ -275,8 +308,8 @@ export default function ServiceRequestModal({
               )}
             </TouchableOpacity>
           </ScrollView>
-        </View>
-      </View>
+        </TouchableOpacity>
+      </TouchableOpacity>
     </Modal>
   );
 }
