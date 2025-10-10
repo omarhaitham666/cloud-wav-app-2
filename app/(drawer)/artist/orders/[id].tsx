@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { ResizeMode, Video } from "expo-av";
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -12,6 +12,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { useTranslation } from "react-i18next";
 
 import CreatorOrderModal from "@/components/modals/CreatorOrderModal";
 import EmptyState from "@/components/EmptyState";
@@ -22,17 +23,54 @@ import {
 import { useGetUserQuery } from "@/store/api/user/user";
 
 const ArtistProfile = () => {
+  const { t } = useTranslation();
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [modalVisible, setModalVisible] = useState(false);
+  const [videoLoadingStates, setVideoLoadingStates] = useState<{
+    [key: string]: boolean;
+  }>({});
+  const [videoErrorStates, setVideoErrorStates] = useState<{
+    [key: string]: boolean;
+  }>({});
+  const videoRefs = useRef<{ [key: string]: Video }>({});
 
   const { data, isLoading: isFetching } = useGetVedioCreatersQuery(id);
   const { data: vedios, isLoading } = useGetVediosQuery(id);
   const { data: user } = useGetUserQuery();
 
-  // Check if the current user is trying to order from themselves
   const isOwnProfile =
     user?.video_creator_id && user.video_creator_id === Number(id);
+
+  // Cleanup videos when component unmounts or page closes
+  useEffect(() => {
+    const currentVideoRefs = videoRefs.current;
+    return () => {
+      // Stop and unload all videos when component unmounts
+      Object.values(currentVideoRefs).forEach((videoRef) => {
+        if (videoRef) {
+          videoRef.unloadAsync().catch(() => {
+            // Ignore errors during cleanup
+          });
+        }
+      });
+    };
+  }, []);
+
+  // Handle video loading state
+  const handleVideoLoadStart = (videoId: string) => {
+    setVideoLoadingStates((prev) => ({ ...prev, [videoId]: true }));
+    setVideoErrorStates((prev) => ({ ...prev, [videoId]: false }));
+  };
+
+  const handleVideoLoad = (videoId: string) => {
+    setVideoLoadingStates((prev) => ({ ...prev, [videoId]: false }));
+  };
+
+  const handleVideoError = (videoId: string) => {
+    setVideoLoadingStates((prev) => ({ ...prev, [videoId]: false }));
+    setVideoErrorStates((prev) => ({ ...prev, [videoId]: true }));
+  };
 
   if (isFetching) {
     return (
@@ -56,9 +94,6 @@ const ArtistProfile = () => {
           >
             <Ionicons name="arrow-back" size={22} color="#fff" />
           </TouchableOpacity>
-          <TouchableOpacity className="w-10 h-10 rounded-full bg-white/20 justify-center items-center">
-            <Ionicons name="ellipsis-horizontal" size={22} color="#fff" />
-          </TouchableOpacity>
         </View>
 
         <View className="items-center mb-6">
@@ -80,14 +115,16 @@ const ArtistProfile = () => {
               onPress={() => setModalVisible(true)}
               className="bg-green-500 rounded-full px-5 py-3 mt-3 shadow-md"
             >
-              <Text className="text-white font-semibold">Order Now →</Text>
+              <Text className="text-white font-semibold">
+                {t("artistProfile.orderNow")}
+              </Text>
             </TouchableOpacity>
           )}
 
           {isOwnProfile && (
             <View className="bg-gray-500 rounded-full px-5 py-3 mt-3 shadow-md">
               <Text className="text-white font-semibold text-center">
-                This is your own profile
+                {t("artistProfile.thisIsYourProfile")}
               </Text>
             </View>
           )}
@@ -97,43 +134,120 @@ const ArtistProfile = () => {
       <FlatList
         data={vedios?.videos ?? []}
         keyExtractor={(item) => item.id.toString()}
-        contentContainerStyle={{ padding: 20 }}
-        ListHeaderComponent={() => (
-          <Text className="text-xl font-bold text-gray-800 mb-4">Videos</Text>
-        )}
+        contentContainerStyle={{
+          padding: 20,
+          flexGrow: 1,
+          ...((!vedios?.videos || vedios.videos.length === 0) && {
+            justifyContent: "center",
+          }),
+        }}
+        ListHeaderComponent={() =>
+          vedios?.videos && vedios.videos.length > 0 ? (
+            <Text className="text-xl font-bold text-gray-800 mb-4">
+              {t("artistProfile.videos")}
+            </Text>
+          ) : null
+        }
         ListEmptyComponent={
-          !vedios?.videos || vedios.videos.length === 0 ? (
+          !isLoading && (!vedios?.videos || vedios.videos.length === 0) ? (
             <EmptyState
               icon="videocam-outline"
-              title="No videos found"
-              subtitle="No videos have been uploaded yet"
+              title={t("artistProfile.noVideosFound")}
+              subtitle={t("artistProfile.noVideosSubtitle")}
             />
           ) : null
         }
-        renderItem={({ item }) => (
-          <View className="bg-white rounded-2xl shadow-md mb-5 overflow-hidden">
-            <Video
-              source={{ uri: item.url }}
-              useNativeControls
-              shouldPlay={false}
-              resizeMode={ResizeMode.CONTAIN}
-              style={{ width: "100%", height: 220, backgroundColor: "black" }}
-            />
-            <View className="p-4">
-              <Text className="text-lg font-semibold text-gray-900">
-                {item.title}
-              </Text>
-              <Text className="text-sm text-gray-500 mt-1">
-                {new Date(item.created_at).toDateString()}
-              </Text>
+        renderItem={({ item }) => {
+          const videoId = item.id.toString();
+          const isLoading = videoLoadingStates[videoId];
+          const hasError = videoErrorStates[videoId];
+
+          return (
+            <View className="bg-white rounded-2xl shadow-md mb-5 overflow-hidden">
+              <View
+                style={{
+                  width: "100%",
+                  height: 220,
+                  backgroundColor: "black",
+                  position: "relative",
+                }}
+              >
+                {isLoading && (
+                  <View className="absolute inset-0 justify-center items-center bg-black/50 z-10">
+                    <ActivityIndicator size="large" color="#f9a826" />
+                    <Text className="text-white mt-2 text-sm">
+                      {t("artistProfile.loadingVideo")}
+                    </Text>
+                  </View>
+                )}
+
+                {hasError && (
+                  <View className="absolute inset-0 justify-center items-center bg-black/50 z-10">
+                    <Ionicons
+                      name="alert-circle-outline"
+                      size={48}
+                      color="#ef4444"
+                    />
+                    <Text className="text-white mt-2 text-sm text-center">
+                      {t("artistProfile.failedToLoadVideo")}
+                    </Text>
+                    <TouchableOpacity
+                      onPress={() => {
+                        setVideoErrorStates((prev) => ({
+                          ...prev,
+                          [videoId]: false,
+                        }));
+                        setVideoLoadingStates((prev) => ({
+                          ...prev,
+                          [videoId]: true,
+                        }));
+                      }}
+                      className="mt-2 px-4 py-2 bg-red-500 rounded-lg"
+                    >
+                      <Text className="text-white text-sm">
+                        {t("artistProfile.retry")}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                )}
+
+                <Video
+                  ref={(ref) => {
+                    if (ref) {
+                      videoRefs.current[videoId] = ref;
+                    }
+                  }}
+                  source={{ uri: item.url }}
+                  useNativeControls
+                  shouldPlay={false}
+                  resizeMode={ResizeMode.CONTAIN}
+                  style={{
+                    width: "100%",
+                    height: 220,
+                    backgroundColor: "black",
+                  }}
+                  onLoadStart={() => handleVideoLoadStart(videoId)}
+                  onLoad={() => handleVideoLoad(videoId)}
+                  onError={() => handleVideoError(videoId)}
+                  // Performance optimizations for expo-av
+                  isLooping={false}
+                  isMuted={false}
+                  shouldCorrectPitch={true}
+                  progressUpdateIntervalMillis={1000}
+                  positionMillis={0}
+                />
+              </View>
+              <View className="p-4">
+                <Text className="text-lg font-semibold text-gray-900">
+                  {item.title}
+                </Text>
+                <Text className="text-sm text-gray-500 mt-1">
+                  {new Date(item.created_at).toDateString()}
+                </Text>
+              </View>
             </View>
-          </View>
-        )}
-        ListEmptyComponent={() =>
-          !isLoading && (
-            <Text className="text-center text-gray-500">No videos found</Text>
-          )
-        }
+          );
+        }}
       />
 
       {!isOwnProfile && (

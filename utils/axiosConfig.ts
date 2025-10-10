@@ -23,7 +23,7 @@ mainApi.interceptors.request.use(async (config) => {
         method: config.method,
         hasContentType: !!config.headers["Content-Type"],
         contentType: config.headers["Content-Type"],
-        originalHeaders: config.headers
+        originalHeaders: config.headers,
       });
     }
   }
@@ -36,15 +36,8 @@ mainApi.interceptors.request.use(async (config) => {
   return config;
 });
 
-// Add response interceptor for debugging
 mainApi.interceptors.response.use(
   (response) => {
-    console.log("API Response:", {
-      url: response.config.url,
-      method: response.config.method,
-      status: response.status,
-      data: response.data
-    });
     return response;
   },
   (error) => {
@@ -54,7 +47,7 @@ mainApi.interceptors.response.use(
       status: error.response?.status,
       data: error.response?.data,
       message: error.message,
-      code: error.code
+      code: error.code,
     });
     return Promise.reject(error);
   }
