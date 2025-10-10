@@ -13,6 +13,7 @@ import {
   View,
 } from "react-native";
 import { useTranslation } from "react-i18next";
+import { useFocusEffect } from "@react-navigation/native";
 
 import CreatorOrderModal from "@/components/modals/CreatorOrderModal";
 import EmptyState from "@/components/EmptyState";
@@ -42,11 +43,28 @@ const ArtistProfile = () => {
   const isOwnProfile =
     user?.video_creator_id && user.video_creator_id === Number(id);
 
-  // Cleanup videos when component unmounts or page closes
+  useFocusEffect(
+    React.useCallback(() => {
+      return () => {
+        Object.values(videoRefs.current).forEach(async (videoRef) => {
+          if (videoRef) {
+            try {
+              const status = await videoRef.getStatusAsync();
+              if (status.isLoaded && status.isPlaying) {
+                await videoRef.pauseAsync();
+              }
+            } catch (error) {
+              // Ignore errors
+            }
+          }
+        });
+      };
+    }, [])
+  );
+
   useEffect(() => {
     const currentVideoRefs = videoRefs.current;
     return () => {
-      // Stop and unload all videos when component unmounts
       Object.values(currentVideoRefs).forEach((videoRef) => {
         if (videoRef) {
           videoRef.unloadAsync().catch(() => {
@@ -57,7 +75,6 @@ const ArtistProfile = () => {
     };
   }, []);
 
-  // Handle video loading state
   const handleVideoLoadStart = (videoId: string) => {
     setVideoLoadingStates((prev) => ({ ...prev, [videoId]: true }));
     setVideoErrorStates((prev) => ({ ...prev, [videoId]: false }));
