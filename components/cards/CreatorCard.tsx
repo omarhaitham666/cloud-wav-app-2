@@ -81,7 +81,7 @@ const CreatorCard = ({
             </Text>
           </View>
         </TouchableOpacity>
-        {userData?.video_creator_id &&
+        {!userData?.video_creator_id ||
         userData.video_creator_id !== Number(id) ? (
           <TouchableOpacity
             onPress={() => setModalVisible(true)}
