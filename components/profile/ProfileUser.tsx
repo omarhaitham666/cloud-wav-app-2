@@ -1556,5 +1556,4 @@ const ProfileUser: React.FC = () => {
     </SafeAreaView>
   );
 };
-
 export default ProfileUser;
