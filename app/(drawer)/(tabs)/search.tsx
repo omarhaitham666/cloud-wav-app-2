@@ -665,7 +665,7 @@ const Search = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{
           flexGrow: 1,
-          // paddingBottom: safeArea.bottom + spacing.padding.medium,
+          paddingBottom: safeArea.bottom + spacing.padding.medium,
         }}
         refreshControl={refreshControl as any}
         keyboardShouldPersistTaps="handled"
