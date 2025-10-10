@@ -5,6 +5,7 @@ import {
   useGetSongsQuery,
   useLikeSongMutation,
 } from "@/store/api/global/song";
+import { useFloatingPlayer } from "@/store/floatingPlayerContext";
 import { AppFonts } from "@/utils/fonts";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
@@ -55,6 +56,7 @@ const SongDetail = () => {
   const [likeSong, { isLoading: isLiking }] = useLikeSongMutation();
   const { data: albums } = useGetalbumsQuery();
   const { data: songs } = useGetSongsQuery();
+  const { showPlayer } = useFloatingPlayer();
 
   const {
     data,
@@ -87,9 +89,21 @@ const SongDetail = () => {
       if (playing && !playCountIncremented && data) {
         setPlaysCount((prev) => prev + 1);
         setPlayCountIncremented(true);
+        
+        // Show floating player when song starts playing
+        if (data && data.song_url) {
+          showPlayer({
+            id: data.id.toString(),
+            title: data.title,
+            artist_name: data.artist_name,
+            artist: data.artist,
+            cover_url: data.cover_url,
+            song_url: data.song_url!,
+          });
+        }
       }
     },
-    [playCountIncremented, data]
+    [playCountIncremented, data, showPlayer]
   );
 
   const handleAudioError = useCallback(
