@@ -5,7 +5,6 @@ import { SongCard } from "@/components/cards/SongCard";
 import { useAuthRefresh } from "@/hooks/useAuthRefresh";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { useGetTrendSongQuery } from "@/store/api/global/song";
-import { useGetUserQuery } from "@/store/api/user/user";
 import { getResponsiveSpacing, getSafeAreaInsets } from "@/utils/animations";
 import { AppFonts } from "@/utils/fonts";
 import { Ionicons } from "@expo/vector-icons";
@@ -15,7 +14,6 @@ import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
   FlatList,
-  Image,
   ImageBackground,
   ScrollView,
   Text,
@@ -27,7 +25,6 @@ const HomePage = () => {
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === "ar";
   const { data, isLoading, refetch } = useGetTrendSongQuery();
-  const { data: userData, isLoading: userLoading } = useGetUserQuery();
 
   const spacing = getResponsiveSpacing();
   const safeArea = getSafeAreaInsets();
@@ -67,52 +64,6 @@ const HomePage = () => {
             >
               <View className="flex-row justify-end items-center mb-4">
                 <CustomHeader transparent colorIcon="white" />
-              </View>
-
-              <View className="items-center ">
-                <View
-                  className="bg-white rounded-full p-4 shadow-lg"
-                  style={{
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.25,
-                    shadowRadius: 8,
-                    elevation: 8,
-                  }}
-                >
-                  {!userLoading &&
-                  userData?.profile_image &&
-                  (userData?.role?.includes("artist") ||
-                    userData?.role?.includes("videoCreator") ||
-                    userData?.role?.includes("user,artist") ||
-                    userData?.role?.includes("user,videoCreator") ||
-                    userData?.role?.includes("user,artist,videoCreator")) ? (
-                    <Image
-                      source={{ uri: userData.profile_image }}
-                      style={{
-                        width: 60,
-                        height: 60,
-                        borderRadius: 30,
-                      }}
-                      resizeMode="cover"
-                      onError={(error) => {
-                        console.log("Profile image load error:", error);
-                      }}
-                      onLoad={() => {
-                        console.log("Profile image loaded successfully");
-                      }}
-                    />
-                  ) : (
-                    <Image
-                      source={require("../../../assets/images/logo.png")}
-                      style={{
-                        width: 60,
-                        height: 60,
-                      }}
-                      resizeMode="contain"
-                    />
-                  )}
-                </View>
               </View>
 
               <View className="flex-1 justify-center">
