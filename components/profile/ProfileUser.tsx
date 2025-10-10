@@ -66,16 +66,13 @@ const ProfileUser: React.FC = () => {
   ] = useUpdateProfileARTISTORCREATORUserMutation();
   const [logout] = useLogoutMutation();
   const { setUser, triggerAuthRefresh } = useAuth();
-  console.log(data, "ddd");
 
-  // Fetch role-specific profile data
   const userData = data as UserData;
-  const { data: artistData } = useGetArtistQuery(
-    userData?.artist_id?.toString() || "",
-    {
-      skip: !userData?.artist_id,
-    }
-  );
+  const { data: artistData } = useGetArtistQuery(data?.artist_id || "", {
+    skip: !userData?.artist_id,
+  });
+  console.log(artistData, "artistData");
+
   const { data: videoCreatorData } = useGetVedioCreatersQuery(
     userData?.video_creator_id?.toString() || "",
     {
@@ -110,11 +107,9 @@ const ProfileUser: React.FC = () => {
 
   const password = watch("password");
 
-  // Helper function to get the appropriate profile image based on role
   const getRoleSpecificProfileImage = useCallback(() => {
     if (!userData) return null;
 
-    // For multi-role users, show the selected profile type image
     if (userData.role === "user,artist,videoCreator" && selectedProfileType) {
       if (selectedProfileType === "artist" && artistData?.profile_image) {
         return typeof artistData.profile_image === "string"
@@ -131,7 +126,6 @@ const ProfileUser: React.FC = () => {
       }
     }
 
-    // For single role users, show their specific profile image
     if (userData.role?.includes("artist") && artistData?.profile_image) {
       return typeof artistData.profile_image === "string"
         ? artistData.profile_image
@@ -916,7 +910,6 @@ const ProfileUser: React.FC = () => {
                 </View>
               )}
 
-              {/* Show selected profile type for multi-role users */}
               {userData?.role === "user,artist,videoCreator" &&
                 selectedProfileType && (
                   <View
