@@ -12,6 +12,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { useVideoManager } from "@/hooks/useVideoManager";
 
 import CreatorOrderModal from "@/components/modals/CreatorOrderModal";
 import EmptyState from "@/components/EmptyState";
@@ -25,6 +26,7 @@ const ArtistProfile = () => {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [modalVisible, setModalVisible] = useState(false);
+  const { getVideoRef } = useVideoManager();
 
   const { data, isLoading: isFetching } = useGetVedioCreatersQuery(id);
   const { data: vedios, isLoading } = useGetVediosQuery(id);
@@ -113,11 +115,15 @@ const ArtistProfile = () => {
         renderItem={({ item }) => (
           <View className="bg-white rounded-2xl shadow-md mb-5 overflow-hidden">
             <Video
+              ref={getVideoRef(item.id.toString())}
               source={{ uri: item.url }}
               useNativeControls
               shouldPlay={false}
               resizeMode={ResizeMode.CONTAIN}
               style={{ width: "100%", height: 220, backgroundColor: "black" }}
+              onPlaybackStatusUpdate={(status) => {
+                // Handle video status updates if needed
+              }}
             />
             <View className="p-4">
               <Text className="text-lg font-semibold text-gray-900">
