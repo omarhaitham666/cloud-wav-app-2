@@ -1,6 +1,7 @@
 import AudioRecorderPlayer, {
     PlayBackType
 } from 'react-native-audio-recorder-player';
+import { resetAudioMode, checkAudioFocusAvailability } from '@/utils/audioSetup';
 
 // This service handles all audio player functionality using react-native-audio-recorder-player
 export class PlayerService {
@@ -16,6 +17,7 @@ export class PlayerService {
     onPlaybackQueueEnded?: () => void;
     onPlaybackError?: (error: any) => void;
   } = {};
+  private static audioFocusSubscription: any = null;
 
   // Initialize the audio player
   static async initialize() {
@@ -25,6 +27,12 @@ export class PlayerService {
     }
 
     try {
+      // Reset audio mode for proper focus handling
+      await resetAudioMode();
+
+      // Set up audio focus listener
+      this.setupAudioFocusListener();
+
       this.audioRecorderPlayer = AudioRecorderPlayer;
       this.isInitialized = true;
       console.log('AudioRecorderPlayer initialized successfully');
@@ -51,6 +59,15 @@ export class PlayerService {
         throw new Error('No track loaded');
       }
 
+      // Check audio focus availability before playing
+      const focusAvailable = await checkAudioFocusAvailability();
+      if (!focusAvailable) {
+        throw new Error('Audio is currently being used by another app (like a phone call or video meeting). Please end the call or close other audio apps and try again.');
+      }
+
+      // Reset audio mode before playing
+      await resetAudioMode();
+
       const result = await this.audioRecorderPlayer.startPlayer(this.currentTrack.url);
       this.isPlaying = true;
       this.currentPosition = 0;
@@ -62,7 +79,18 @@ export class PlayerService {
       console.log('Playing track');
     } catch (error) {
       console.error('Failed to play track:', error);
-      this.eventListeners.onPlaybackError?.(error);
+      // Check if it's an audio focus error
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      if (errorMessage && (
+        errorMessage.includes('AudioFocusNotAcquiredException') ||
+        errorMessage.includes('Audio focus could not be acquired') ||
+        errorMessage.includes('Audio device unavailable')
+      )) {
+        console.log('Audio focus lost or unavailable during play');
+        this.eventListeners.onPlaybackError?.(new Error('Audio is currently being used by another app (like a phone call or video meeting). Please end the call or close other audio apps and try again.'));
+      } else {
+        this.eventListeners.onPlaybackError?.(error);
+      }
     }
   }
 
@@ -180,5 +208,30 @@ export class PlayerService {
   static removeEventListeners() {
     this.eventListeners = {};
     console.log('Event listeners cleaned up');
+  }
+
+  // Set up audio focus listener
+  private static setupAudioFocusListener() {
+    try {
+      // Note: Audio focus listener might not be available in all expo-av versions
+      // The audio mode configuration above should handle most cases
+      console.log('Audio focus listener setup - using audio mode configuration for focus handling');
+    } catch (error) {
+      console.error('Failed to set up audio focus listener:', error);
+    }
+  }
+
+  // Clean up audio focus listener
+  static cleanup() {
+    try {
+      if (this.audioFocusSubscription) {
+        this.audioFocusSubscription.remove();
+        this.audioFocusSubscription = null;
+      }
+      this.removeEventListeners();
+      console.log('PlayerService cleaned up');
+    } catch (error) {
+      console.error('Error during PlayerService cleanup:', error);
+    }
   }
 }
