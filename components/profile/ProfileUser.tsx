@@ -182,7 +182,7 @@ const ProfileUser: React.FC = () => {
 
       if (!result.canceled && result.assets?.[0]?.uri) {
         const asset = result.assets[0];
-        const fileName = asset.fileName || image_${Date.now()}.jpg;
+        const fileName = asset.fileName || `image_${Date.now()}.jpg`;
         const mimeType = asset.mimeType || "image/jpeg";
 
         if (asset.fileSize && asset.fileSize > 5 * 1024 * 1024) {
@@ -223,7 +223,7 @@ const ProfileUser: React.FC = () => {
         Toast.show({
           type: "success",
           text1: "Image Selected",
-          text2: Image ready for ${selectedProfileType || "profile"} upload,
+          text2: `Image ready for ${selectedProfileType || "profile"} upload`,
         });
       }
     } catch (error) {
@@ -343,7 +343,7 @@ const ProfileUser: React.FC = () => {
               ) {
                 for (const [key, value] of (binaryFormData as any).entries()) {
                   console.log(
-                    ${key}:,
+                    `${key}:`,
                     typeof value === "object" ? "File object" : value
                   );
                 }
@@ -364,7 +364,7 @@ const ProfileUser: React.FC = () => {
                   method: "POST",
                   body: binaryFormData,
                   headers: {
-                    Authorization: Bearer ${token},
+                    Authorization: `Bearer ${token}`,
                   },
                 }
               );
@@ -377,7 +377,7 @@ const ProfileUser: React.FC = () => {
                   errorData,
                 });
                 throw new Error(
-                  HTTP ${response.status}: ${response.statusText}
+                  `HTTP ${response.status}: ${response.statusText}`
                 );
               }
 
@@ -1557,4 +1557,4 @@ const ProfileUser: React.FC = () => {
   );
 };
 
-export default ProfileUser;
+export default ProfileUser;
