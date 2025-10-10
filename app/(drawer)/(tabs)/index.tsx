@@ -27,27 +27,7 @@ const HomePage = () => {
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === "ar";
   const { data, isLoading, refetch } = useGetTrendSongQuery();
-  const {
-    data: userData,
-    isLoading: userLoading,
-    error: userError,
-  } = useGetUserQuery();
-
-  // Debug user data
-  console.log("User data in home:", {
-    userData,
-    userLoading,
-    userError,
-    hasProfileImage: !!userData?.profile_image,
-    userRole: userData?.role,
-    shouldShowProfile:
-      userData?.profile_image &&
-      (userData?.role?.includes("artist") ||
-        userData?.role?.includes("videoCreator") ||
-        userData?.role?.includes("user,artist") ||
-        userData?.role?.includes("user,videoCreator") ||
-        userData?.role?.includes("user,artist,videoCreator")),
-  });
+  const { data: userData, isLoading: userLoading } = useGetUserQuery();
 
   const spacing = getResponsiveSpacing();
   const safeArea = getSafeAreaInsets();
