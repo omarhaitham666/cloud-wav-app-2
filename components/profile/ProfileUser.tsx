@@ -68,19 +68,13 @@ const ProfileUser: React.FC = () => {
   ] = useUpdateProfileARTISTORCREATORUserMutation();
   const [logout] = useLogoutMutation();
   const { setUser, triggerAuthRefresh } = useAuth();
-  console.log(data);
 
-  // Fetch artist profile data if user has artist_id
-  const artistId = (data as any)?.artist_id;
+  const artistId = data?.role?.includes("artist") ? data?.id : null;
   const { data: artistData } = useGetArtistQuery(
-    artistId ? String(artistId) : "",
-    {
-      skip: !artistId,
-    }
+    artistId ? String(artistId) : ""
   );
 
-  // Fetch video creator profile data if user has video_creator_id
-  const videoCreatorId = (data as any)?.video_creator_id;
+  const videoCreatorId = data?.role?.includes("videoCreator") ? data?.id : null;
   const { data: videoCreatorData } = useGetVedioCreatersQuery(
     videoCreatorId ? String(videoCreatorId) : "",
     {
@@ -115,27 +109,50 @@ const ProfileUser: React.FC = () => {
 
   const password = watch("password");
 
-  // Helper function to get the best available profile image
   const getBestProfileImage = useCallback(() => {
     const userData = data as UserData;
 
-    // Priority order: main profile_image > video creator profile_image > artist profile_image
-    if (userData?.profile_image && typeof userData.profile_image === "string") {
-      return userData.profile_image;
-    }
+    // For users with multiple roles (user,artist,videoCreator), prioritize artist image
+    if (userData?.role === "user,artist,videoCreator") {
+      if (
+        artistData?.profile_image &&
+        typeof artistData.profile_image === "string"
+      ) {
+        return artistData.profile_image;
+      }
+      if (
+        userData?.profile_image &&
+        typeof userData.profile_image === "string"
+      ) {
+        return userData.profile_image;
+      }
+      if (
+        videoCreatorData?.profile_image &&
+        typeof videoCreatorData.profile_image === "string"
+      ) {
+        return videoCreatorData.profile_image;
+      }
+    } else {
+      if (
+        userData?.profile_image &&
+        typeof userData.profile_image === "string"
+      ) {
+        return userData.profile_image;
+      }
 
-    if (
-      videoCreatorData?.profile_image &&
-      typeof videoCreatorData.profile_image === "string"
-    ) {
-      return videoCreatorData.profile_image;
-    }
+      if (
+        videoCreatorData?.profile_image &&
+        typeof videoCreatorData.profile_image === "string"
+      ) {
+        return videoCreatorData.profile_image;
+      }
 
-    if (
-      artistData?.profile_image &&
-      typeof artistData.profile_image === "string"
-    ) {
-      return artistData.profile_image;
+      if (
+        artistData?.profile_image &&
+        typeof artistData.profile_image === "string"
+      ) {
+        return artistData.profile_image;
+      }
     }
 
     return null;
@@ -147,7 +164,6 @@ const ProfileUser: React.FC = () => {
       setValue("fullName", userData.name || "");
       setValue("email", userData.email || "");
 
-      // Set the best available profile image
       const bestImage = getBestProfileImage();
       setProfileImage(bestImage);
     }
@@ -240,13 +256,11 @@ const ProfileUser: React.FC = () => {
     const userData = data as UserData;
     const isMultiRoleUser = userData?.role === "user,artist,videoCreator";
 
-    // If user has multiple roles and no profile type selected, show selection modal first
     if (isMultiRoleUser && !selectedProfileType) {
       setShowProfileTypeModal(true);
       return;
     }
 
-    // If profile type is already selected, open image picker directly
     openImagePicker();
   }, [data, selectedProfileType, openImagePicker]);
 
@@ -313,7 +327,6 @@ const ProfileUser: React.FC = () => {
           try {
             const binaryFormData = new FormData();
             binaryFormData.append("name", formData.fullName.trim());
-            // Use selected profile type for multi-role users, otherwise use userData type
             const profileType =
               isMultiRoleUser && selectedProfileType
                 ? selectedProfileType
@@ -565,7 +578,6 @@ const ProfileUser: React.FC = () => {
         confirmPassword: "",
       });
 
-      // Reset to the best available profile image
       const bestImage = getBestProfileImage();
       setProfileImage(bestImage);
       setImageFile(null);
@@ -925,7 +937,6 @@ const ProfileUser: React.FC = () => {
                   </Text>
                 </View>
 
-                {/* Show selected profile type for multi-role users */}
                 {userData?.role === "user,artist,videoCreator" &&
                   selectedProfileType && (
                     <View
