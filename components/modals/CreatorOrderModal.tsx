@@ -53,7 +53,7 @@ export default function CreatorOrderModal({
   bussiness_price,
   id,
 }: Props) {
-  const [countryCode, setCountryCode] = useState<CountryCode>("US");
+  const [countryCode, setCountryCode] = useState<CountryCode>("EG");
   const [callingCode, setCallingCode] = useState("1");
   const { t } = useTranslation();
   const {
