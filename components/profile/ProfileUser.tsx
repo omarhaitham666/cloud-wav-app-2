@@ -69,7 +69,12 @@ const ProfileUser: React.FC = () => {
   const [logout] = useLogoutMutation();
   const { setUser, triggerAuthRefresh } = useAuth();
 
-  const artistId = data?.role?.includes("artist") ? data?.id : null;
+  const artistId =
+    data?.role === "user,artist,videoCreator"
+      ? data?.artist_id
+      : data?.role?.includes("artist")
+      ? data?.id
+      : data?.artist_id;
   const { data: artistData } = useGetArtistQuery(
     artistId ? String(artistId) : ""
   );
@@ -112,7 +117,6 @@ const ProfileUser: React.FC = () => {
   const getBestProfileImage = useCallback(() => {
     const userData = data as UserData;
 
-    // For users with multiple roles (user,artist,videoCreator), prioritize artist image
     if (userData?.role === "user,artist,videoCreator") {
       if (
         artistData?.profile_image &&
