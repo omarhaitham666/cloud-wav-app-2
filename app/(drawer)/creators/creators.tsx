@@ -16,8 +16,8 @@ import {
 import { creatorCategories } from "@/utils/data";
 import { AppFonts } from "@/utils/fonts";
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
-import React, { useEffect, useState } from "react";
+import { useRouter, useFocusEffect } from "expo-router";
+import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
@@ -30,6 +30,7 @@ import {
   View,
 } from "react-native";
 import Animated from "react-native-reanimated";
+import { videoManager } from "@/utils/videoManager";
 
 const Creators = () => {
   const router = useRouter();
@@ -78,6 +79,17 @@ const Creators = () => {
     startVipCreatorsAnimation();
     startTopCreatorsAnimation();
   }, []);
+
+  // Stop all videos when leaving this page
+  useFocusEffect(
+    useCallback(() => {
+      // Return cleanup function that runs when page loses focus
+      return () => {
+        // Stop all videos when leaving the creators page
+        videoManager.stopAllVideos();
+      };
+    }, [])
+  );
 
   const handleCategoryPress = (category: {
     id: number;
