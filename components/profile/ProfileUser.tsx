@@ -119,16 +119,9 @@ const ProfileUser: React.FC = () => {
   const getBestProfileImage = useCallback(() => {
     const userData = data as UserData;
 
-    // Priority order: main profile_image > artist profile_image > video creator profile_image
+    // Priority order: main profile_image > video creator profile_image > artist profile_image
     if (userData?.profile_image && typeof userData.profile_image === "string") {
       return userData.profile_image;
-    }
-
-    if (
-      artistData?.profile_image &&
-      typeof artistData.profile_image === "string"
-    ) {
-      return artistData.profile_image;
     }
 
     if (
@@ -136,6 +129,13 @@ const ProfileUser: React.FC = () => {
       typeof videoCreatorData.profile_image === "string"
     ) {
       return videoCreatorData.profile_image;
+    }
+
+    if (
+      artistData?.profile_image &&
+      typeof artistData.profile_image === "string"
+    ) {
+      return artistData.profile_image;
     }
 
     return null;
